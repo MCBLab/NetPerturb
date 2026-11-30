@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.11.30)  30 NOV 2026 12:32
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.11.30)  30 NOV 2026 14:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -657,7 +657,7 @@ LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 72
 
 pdfTeX warning: pdflatex (file ./Fig/fig1_metro.pdf): PDF inclusion: found PDF 
 version <1.7>, but at most version <1.5> allowed
-<Fig/fig1_metro.pdf, id=145, 1219.55624pt x 627.84563pt>
+<Fig/fig1_metro.pdf, id=149, 1219.55624pt x 627.84563pt>
 File: Fig/fig1_metro.pdf Graphic file (type pdf)
 <use Fig/fig1_metro.pdf>
 Package pdftex.def Info: Fig/fig1_metro.pdf  used on input line 89.
@@ -680,11 +680,11 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4]
-<Fig/fig2_zeng_overview_genie3.pdf, id=216, 519.9425pt x 447.6725pt>
+<Fig/fig2_zeng_overview_genie3.pdf, id=221, 519.9425pt x 447.6725pt>
 File: Fig/fig2_zeng_overview_genie3.pdf Graphic file (type pdf)
 <use Fig/fig2_zeng_overview_genie3.pdf>
 Package pdftex.def Info: Fig/fig2_zeng_overview_genie3.pdf  used on input line 
-153.
+155.
 (pdftex.def)             Requested size: 372.00201pt x 320.29517pt.
 
 
@@ -697,10 +697,10 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6 <./Fig/fig2_zeng_overview_genie3.pdf>]
-<Fig/fig3_zeng_stem_genie3.pdf, id=279, 519.9425pt x 621.32124pt>
+<Fig/fig3_zeng_stem_genie3.pdf, id=285, 519.9425pt x 621.32124pt>
 File: Fig/fig3_zeng_stem_genie3.pdf Graphic file (type pdf)
 <use Fig/fig3_zeng_stem_genie3.pdf>
-Package pdftex.def Info: Fig/fig3_zeng_stem_genie3.pdf  used on input line 169.
+Package pdftex.def Info: Fig/fig3_zeng_stem_genie3.pdf  used on input line 171.
 
 (pdftex.def)             Requested size: 346.884pt x 414.51968pt.
 
@@ -714,11 +714,11 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8 <./Fig/fig3_zeng_stem_genie3.pdf>]
-<Fig/fig4_zeng_malignant_genie3.pdf, id=328, 519.9425pt x 549.05125pt>
+<Fig/fig4_zeng_malignant_genie3.pdf, id=334, 519.9425pt x 549.05125pt>
 File: Fig/fig4_zeng_malignant_genie3.pdf Graphic file (type pdf)
 <use Fig/fig4_zeng_malignant_genie3.pdf>
 Package pdftex.def Info: Fig/fig4_zeng_malignant_genie3.pdf  used on input line
- 183.
+ 185.
 (pdftex.def)             Requested size: 372.00201pt x 392.82838pt.
 
 
@@ -731,10 +731,10 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10 <./Fig/fig4_zeng_malignant_genie3.pdf>]
-<Fig/fig2_vangalen_genie3.pdf, id=369, 512.91624pt x 433.62pt>
+<Fig/fig2_vangalen_genie3.pdf, id=375, 512.91624pt x 433.62pt>
 File: Fig/fig2_vangalen_genie3.pdf Graphic file (type pdf)
 <use Fig/fig2_vangalen_genie3.pdf>
-Package pdftex.def Info: Fig/fig2_vangalen_genie3.pdf  used on input line 201.
+Package pdftex.def Info: Fig/fig2_vangalen_genie3.pdf  used on input line 203.
 (pdftex.def)             Requested size: 371.99954pt x 314.48885pt.
 
 
@@ -747,31 +747,47 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12 <./Fig/fig2_vangalen_genie3.pdf>]
+<Fig/fig6_vangalen_knk.pdf, id=429, 512.91624pt x 621.32124pt>
+File: Fig/fig6_vangalen_knk.pdf Graphic file (type pdf)
+<use Fig/fig6_vangalen_knk.pdf>
+Package pdftex.def Info: Fig/fig6_vangalen_knk.pdf  used on input line 225.
+(pdftex.def)             Requested size: 365.01051pt x 442.1556pt.
+
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
 
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [14]
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [15 <./Fig/fig6_vangalen_knk.pdf>]
+
 Package hyperref Warning: Difference (4) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 259.
+(hyperref)                than one, level fixed on input line 277.
 
 
 Package hyperref Warning: Difference (3) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 264.
+(hyperref)                than one, level fixed on input line 282.
 
 
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [14]
+ [16]
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 267.
+(hyperref)                than one, level fixed on input line 285.
 
 
-Underfull \hbox (badness 1107) in paragraph at lines 279--280
+Underfull \hbox (badness 1107) in paragraph at lines 297--298
  []\OT1/cmr/bx/n/10.03749 Authors' con-tri-bu-tions.[][] []\OT1/cmr/m/n/10 [TOD
 O: e.g. D.M.-C.: Con-cep-tu-al-iza-tion, Soft-ware,
  []
@@ -781,30 +797,30 @@ O: e.g. D.M.-C.: Con-cep-tu-al-iza-tion, Soft-ware,
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [15]
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [16])
-
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [17]
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [18])
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [19]
 (./netperturb.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-09-10>
  ***********
 Package rerunfilecheck Info: File `netperturb.out' has not changed.
-(rerunfilecheck)             Checksum: D4B44CADC314EE9A860C738ED7243273;5977.
+(rerunfilecheck)             Checksum: B1B3F58959575121613C6B10CD7EA21D;6321.
  ) 
 Here is how much of TeX's memory you used:
- 12614 strings out of 473579
- 197787 string characters out of 5720185
- 605677 words of memory out of 5000000
- 35231 multiletter control sequences out of 15000+600000
+ 12629 strings out of 473579
+ 198148 string characters out of 5720185
+ 606775 words of memory out of 5000000
+ 35242 multiletter control sequences out of 15000+600000
  584489 words of font info for 137 fonts, out of 8000000 for 9000
  1151 hyphenation exceptions out of 8191
  90i,10n,93p,1615b,615s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -837,10 +853,10 @@ lic/cm/cmr7.662pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/pub
 lic/cm/cmr8.632pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk
 /ljfour/public/cm/dpi600/cmr12.pk> </home/lgdqamorim/.texlive2024/texmf-var/fon
 ts/pk/ljfour/public/cm/cmr17.592pk>
-Output written on netperturb.pdf (17 pages, 561493 bytes).
+Output written on netperturb.pdf (19 pages, 659354 bytes).
 PDF statistics:
- 1236 PDF objects out of 1440 (max. 8388607)
- 522 compressed objects within 6 object streams
- 79 named destinations out of 1000 (max. 500000)
- 266 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1283 PDF objects out of 1440 (max. 8388607)
+ 554 compressed objects within 6 object streams
+ 83 named destinations out of 1000 (max. 500000)
+ 279 words of extra memory for PDF output out of 10000 (max. 10000000)
 

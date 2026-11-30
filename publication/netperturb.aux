@@ -58,19 +58,22 @@
 \@writefile{toc}{\contentsline {subsection}{Single-cohort run on the original labels}{11}{section*.18}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Single-cohort run on the original van Galen labels} \citep  {vanGalen2019aml} (GENIE3 networks, antagonist mode, seed 1). (A) $\log _{10}$ perturbation score for all 55 targets, single genes on the left and joint targets on the right, across the 19 identities, with each malignant identity (\emph  {-like}) placed under its normal counterpart. A white dot marks the top identity for each target, and grey a pair without a score (the target has no edge in that identity's network). (B) Difference in $\log _{10}$ score between each malignant identity and its normal counterpart, one point per target scored in both; bars show medians; the blast-marker targets and BCL2 are coloured. (C) Identity main effect from a decomposition of $\log _{10}$ scores into target and identity effects, relative to B cells.}}{12}{figure.5}\protected@file@percent }
 \newlabel{fig:vangalen}{{5}{12}{\textbf {Single-cohort run on the original van Galen labels} \citep {vanGalen2019aml} (GENIE3 networks, antagonist mode, seed 1). (A) $\log _{10}$ perturbation score for all 55 targets, single genes on the left and joint targets on the right, across the 19 identities, with each malignant identity (\emph {-like}) placed under its normal counterpart. A white dot marks the top identity for each target, and grey a pair without a score (the target has no edge in that identity's network). (B) Difference in $\log _{10}$ score between each malignant identity and its normal counterpart, one point per target scored in both; bars show medians; the blast-marker targets and BCL2 are coloured. (C) Identity main effect from a decomposition of $\log _{10}$ scores into target and identity effects, relative to B cells}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{The knockout track measures how connected a target is}{13}{section*.19}\protected@file@percent }
 \citation{Jordan2000cd123}
 \citation{Harris2012kdm1a}
 \citation{Pollyea2018venetoclax}
-\@writefile{toc}{\contentsline {subsection}{Cost}{13}{section*.19}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Discussion}{13}{section*.20}\protected@file@percent }
-\newlabel{sec:discussion}{{2}{13}{Discussion}{section*.20}{}}
-\@writefile{toc}{\contentsline {section}{Conclusions}{14}{section*.21}\protected@file@percent }
-\newlabel{sec:conclusions}{{2}{14}{Conclusions}{section*.21}{}}
-\@writefile{toc}{\contentsline {section}{Availability and requirements}{14}{section*.22}\protected@file@percent }
-\newlabel{sec:availability}{{2}{14}{Availability and requirements}{section*.22}{}}
-\@writefile{toc}{\contentsline {section}{Abbreviations}{14}{section*.23}\protected@file@percent }
-\newlabel{sec:abbreviations}{{2}{14}{Abbreviations}{section*.23}{}}
-\@writefile{toc}{\contentsline {subparagraph}{Supplementary information}{14}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{Cost}{14}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Discussion}{14}{section*.21}\protected@file@percent }
+\newlabel{sec:discussion}{{2}{14}{Discussion}{section*.21}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces \textbf  {Virtual knockout track on the van Galen data} (scTenifoldKnk, same identities as Fig.~\ref {fig:vangalen}, 50 random-gene knockouts per identity). (A) For every gene called in an identity, the share of that identity's knockouts calling it, weighted by calls; top, scTenifoldKnk's own test ($P_\mathrm  {adj}<0.05$); bottom, calibrated against the random knockouts ($P_\mathrm  {adj}<0.05$ and $z>0$). (B) How far each knockout moved the network (median distance of its genes) against the edge weight it removed, both as percentiles of the identity's random knockouts; dashed line, identity. (C) Null-calibrated calls per knockout against the edge weight removed; dashed line, 100 calls. (D) Per target, the mean percentile of B against the mean $\log _{10}$ GENIE3 rank score of Fig.~\ref {fig:vangalen} over the identities scored by both. (E) Percentile of B for every identity $\times $ target pair, single genes on the left and joint targets on the right, each group ordered by its mean; grey, a knockout skipped because the target had no outgoing edge. In B--D, blue, single genes; orange, joint targets.}}{15}{figure.6}\protected@file@percent }
+\newlabel{fig:knockout}{{6}{15}{\textbf {Virtual knockout track on the van Galen data} (scTenifoldKnk, same identities as Fig.~\ref {fig:vangalen}, 50 random-gene knockouts per identity). (A) For every gene called in an identity, the share of that identity's knockouts calling it, weighted by calls; top, scTenifoldKnk's own test ($P_\mathrm {adj}<0.05$); bottom, calibrated against the random knockouts ($P_\mathrm {adj}<0.05$ and $z>0$). (B) How far each knockout moved the network (median distance of its genes) against the edge weight it removed, both as percentiles of the identity's random knockouts; dashed line, identity. (C) Null-calibrated calls per knockout against the edge weight removed; dashed line, 100 calls. (D) Per target, the mean percentile of B against the mean $\log _{10}$ GENIE3 rank score of Fig.~\ref {fig:vangalen} over the identities scored by both. (E) Percentile of B for every identity $\times $ target pair, single genes on the left and joint targets on the right, each group ordered by its mean; grey, a knockout skipped because the target had no outgoing edge. In B--D, blue, single genes; orange, joint targets}{figure.6}{}}
+\@writefile{toc}{\contentsline {section}{Conclusions}{16}{section*.22}\protected@file@percent }
+\newlabel{sec:conclusions}{{2}{16}{Conclusions}{section*.22}{}}
+\@writefile{toc}{\contentsline {section}{Availability and requirements}{16}{section*.23}\protected@file@percent }
+\newlabel{sec:availability}{{2}{16}{Availability and requirements}{section*.23}{}}
+\@writefile{toc}{\contentsline {section}{Abbreviations}{16}{section*.24}\protected@file@percent }
+\newlabel{sec:abbreviations}{{2}{16}{Abbreviations}{section*.24}{}}
+\@writefile{toc}{\contentsline {subparagraph}{Supplementary information}{16}{section*.25}\protected@file@percent }
 \citation{Zeng2025bonemarrowmap}
 \citation{BeneytoCalabuig2023aml}
 \citation{Lasry2023aml}
@@ -82,13 +85,13 @@
 \bibcite{Li2024scrank}{{3}{2024}{{Li et~al.}}{{}}}
 \bibcite{Osorio2022sctenifoldknk}{{4}{2022}{{Osorio et~al.}}{{}}}
 \bibcite{DiTommaso2017nextflow}{{5}{2017}{{Di~Tommaso et~al.}}{{}}}
-\@writefile{toc}{\contentsline {subparagraph}{Ethics approval and consent to participate}{15}{section*.26}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Consent for publication}{15}{section*.27}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Availability of data and materials}{15}{section*.28}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Competing interests}{15}{section*.29}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Funding}{15}{section*.30}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Authors' contributions}{15}{section*.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Acknowledgements}{15}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Ethics approval and consent to participate}{17}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Consent for publication}{17}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Availability of data and materials}{17}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Competing interests}{17}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Funding}{17}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Authors' contributions}{17}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Acknowledgements}{17}{section*.33}\protected@file@percent }
 \bibcite{Ewels2020nfcore}{{6}{2020}{{Ewels et~al.}}{{}}}
 \bibcite{Hao2023seurat}{{7}{2023}{{Hao et~al.}}{{}}}
 \bibcite{HuynhThu2010genie3}{{8}{2010}{{Huynh-Thu et~al.}}{{}}}
@@ -106,4 +109,4 @@
 \bibcite{Jordan2000cd123}{{20}{2000}{{Jordan et~al.}}{{}}}
 \bibcite{Harris2012kdm1a}{{21}{2012}{{Harris et~al.}}{{}}}
 \bibcite{Pollyea2018venetoclax}{{22}{2018}{{Pollyea et~al.}}{{}}}
-\gdef \@abspage@last{17}
+\gdef \@abspage@last{19}
