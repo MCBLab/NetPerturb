@@ -1,16 +1,17 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.8.18)  27 OCT 2026 09:25
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.11.30)  30 NOV 2026 12:32
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
 **netperturb.tex
 (./netperturb.tex
-LaTeX2e <2026-06-01>
-L3 programming layer <2026-07-20>
+LaTeX2e <2024-06-01> patch level 2
+L3 programming layer <2024-09-10>
 (./sn-jnl.cls
-Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Journal articles
-(/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/base/article.cls
-Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
-(/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/base/fleqn.clo
+Document Class: sn-jnl 2019/11/18 v0.1: An authoring template for Springer Jour
+nal articles
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2024/02/08 v1.4n Standard LaTeX document class
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/fleqn.clo
 File: fleqn.clo 2016/12/29 v1.2b Standard LaTeX option (flush left equations)
 \mathindent=\skip49
 Applying: [2015/01/01] Make \[ robust on input line 50.
@@ -19,20 +20,21 @@ Already applied: [0000/00/00] Make \[ robust on input line 62.
 Applying: [2015/01/01] Make \] robust on input line 74.
 LaTeX Info: Redefining \] on input line 75.
 Already applied: [0000/00/00] Make \] robust on input line 83.
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/base/size10.clo
-File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count276
-\c@section=\count277
-\c@subsection=\count278
-\c@subsubsection=\count279
-\c@paragraph=\count280
-\c@subparagraph=\count281
-\c@figure=\count282
-\c@table=\count283
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2024/02/08 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count194
+\c@section=\count195
+\c@subsection=\count196
+\c@subsubsection=\count197
+\c@paragraph=\count198
+\c@subparagraph=\count199
+\c@figure=\count266
+\c@table=\count267
 \abovecaptionskip=\skip50
 \belowcaptionskip=\skip51
-\bibindent=\dimen150
+\bibindent=\dimen141
 )
 LaTeX Info: Redefining \rm on input line 146.
 LaTeX Info: Redefining \sf on input line 147.
@@ -45,211 +47,295 @@ LaTeX Info: Redefining \cal on input line 153.
 LaTeX Info: Redefining \mit on input line 154.
 LaTeX Info: Redefining \textsubscript on input line 212.
 \columnhsize=\skip52
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
-Package: geometry 2026/03/07 v6.0 Page Geometry
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
-Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/geometry/geometry
+.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics/keyval.s
+ty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
 \KV@toks@=\toks17
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/iftex/ifvtex.st
+y
 Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
-Package: iftex 2024/12/12 v1.0g TeX engine tests
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
 ))
-\Gm@cnth=\count284
-\Gm@cntv=\count285
-\c@Gm@tempcnt=\count286
-\Gm@bindingoffset=\dimen151
-\Gm@wd@mp=\dimen152
-\Gm@odd@mp=\dimen153
-\Gm@even@mp=\dimen154
-\Gm@layoutwidth=\dimen155
-\Gm@layoutheight=\dimen156
-\Gm@layouthoffset=\dimen157
-\Gm@layoutvoffset=\dimen158
+\Gm@cnth=\count268
+\Gm@cntv=\count269
+\c@Gm@tempcnt=\count270
+\Gm@bindingoffset=\dimen142
+\Gm@wd@mp=\dimen143
+\Gm@odd@mp=\dimen144
+\Gm@even@mp=\dimen145
+\Gm@layoutwidth=\dimen146
+\Gm@layoutheight=\dimen147
+\Gm@layouthoffset=\dimen148
+\Gm@layoutvoffset=\dimen149
 \Gm@dimlist=\toks18
 )
-\artcatbox=\box53
-\aucount=\count287
-\corraucount=\count288
-\punctcount=\count289
-\emailcnt=\count290
-\c@affn=\count291
-\addcount=\count292
-\PacsCount=\count293
-\PacsTmpCnt=\count294
-\FMremarkdim=\dimen159
-\fmremarkbox=\box54
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/sttools/cuted.sty
-Package: cuted 2025/12/15 v2.10 Mixing onecolumn and twocolumn modes (ST)
+\artcatbox=\box52
+\aucount=\count271
+\corraucount=\count272
+\punctcount=\count273
+\emailcnt=\count274
+\c@affn=\count275
+\addcount=\count276
+\PacsCount=\count277
+\PacsTmpCnt=\count278
+\FMremarkdim=\dimen150
+\fmremarkbox=\box53
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/sttools/cuted.sty
+Package: cuted 2021/10/04 v2.0 Mixing onecolumn and twocolumn modes
 \At@ViperColsBreak=\toks19
 \preCutedStrip=\toks20
 \postCutedStrip=\toks21
-\cuted@@tempbox@a=\box55
-\cuted@@tempbox@c=\box56
-\cuted@@tempbox@var=\box57
-\hold@viper=\box58
-\@viper=\box59
-\cuted@@varbox@a=\box60
-\cuted@@varbox@c=\box61
-\cuted@@tempdim@spread=\dimen160
-\cuted@@tempdim@a=\dimen161
-\cuted@@tempdim@b=\dimen162
-\ht@hold@viper=\dimen163
-\ht@viper=\dimen164
-\var@@pagediscards@ht=\dimen165
+\cuted@@tempbox@a=\box54
+\cuted@@tempbox@c=\box55
+\cuted@@tempbox@var=\box56
+\hold@viper=\box57
+\@viper=\box58
+\cuted@@varbox@a=\box59
+\cuted@@varbox@c=\box60
+\cuted@@tempdim@spread=\dimen151
+\cuted@@tempdim@a=\dimen152
+\cuted@@tempdim@b=\dimen153
+\ht@hold@viper=\dimen154
+\ht@viper=\dimen155
+\var@@pagediscards@ht=\dimen156
 \stripsep=\skip53
-\viper@penalty=\count295
-\strip@page@discards=\dimen166
+\viper@penalty=\count279
 )
-\firstpagehtcheck=\dimen167
-\labelwidthi=\dimen168
-\labelwidthii=\dimen169
-\labelwidthiii=\dimen170
-\labelwidthiv=\dimen171
-\figwidth=\dimen172
-\figheight=\dimen173
-\sidecapwidth=\dimen174
-\wrapcapline=\dimen175
-\totalwrapline=\dimen176
-\wraptotline=\dimen177
-\figurebox=\box62
-\wrapfigcapbox=\box63
-\figcapbox=\box64
-\capbox=\box65
+\firstpagehtcheck=\dimen157
+\labelwidthi=\dimen158
+\labelwidthii=\dimen159
+\labelwidthiii=\dimen160
+\labelwidthiv=\dimen161
+\figwidth=\dimen162
+\figheight=\dimen163
+\sidecapwidth=\dimen164
+\wrapcapline=\dimen165
+\totalwrapline=\dimen166
+\wraptotline=\dimen167
+\figurebox=\box61
+\wrapfigcapbox=\box62
+\figcapbox=\box63
+\capbox=\box64
 \headwidthskip=\skip54
-\tabcapbox=\box66
-\temptbox=\box67
-\tempdime=\dimen178
-\tabhtdime=\dimen179
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics/rotating.sty
-Package: rotating 2026-05-17 v2.16e rotated objects in LaTeX
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
-Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
-Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+\tabcapbox=\box65
+\temptbox=\box66
+\tempdime=\dimen168
+\tabhtdime=\dimen169
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics/rotating
+.sty
+Package: rotating 2016/08/11 v2.16d rotated objects in LaTeX
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics/graphicx
+.sty
+Package: graphicx 2021/09/16 v1.2d Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics/graphics
+.sty
+Package: graphics 2024/05/23 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics/trig.sty
 Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics-cfg/grap
+hics.cfg
 File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
 )
 Package graphics Info: Driver file: pdftex.def on input line 106.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
-File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics-def/pdft
+ex.def
+File: pdftex.def 2024/04/13 v1.2c Graphics/color driver for pdftex
 ))
-\Gin@req@height=\dimen180
-\Gin@req@width=\dimen181
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/base/ifthen.sty
+\Gin@req@height=\dimen170
+\Gin@req@width=\dimen171
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/ifthen.sty
 Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
 )
-\c@r@tfl@t=\count296
+\c@r@tfl@t=\count280
 \rotFPtop=\skip55
 \rotFPbot=\skip56
-\rot@float@box=\box68
+\rot@float@box=\box67
 \rot@mess@toks=\toks22
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/threeparttable/threeparttable.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/threeparttable/th
+reeparttable.sty
 Package: threeparttable 2003/06/13  v 3.0
-\@tempboxb=\box69
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/appendix/appendix.sty
+\@tempboxb=\box68
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/appendix/appendix
+.sty
 Package: appendix 2020/02/08 v1.2c extra appendix facilities
-\c@@pps=\count297
-\c@@ppsavesec=\count298
-\c@@ppsaveapp=\count299
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
-Package: hyperref 2026-06-17 v7.01r Hypertext links for LaTeX
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+\c@@pps=\count281
+\c@@ppsavesec=\count282
+\c@@ppsaveapp=\count283
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/hyperref/hyperref
+.sty
+Package: hyperref 2024-07-10 v7.01j Hypertext links for LaTeX
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/kvsetkeys/kvsetke
+ys.sty
 Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/kvdefinekeys/kv
+definekeys.sty
 Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/pdfescape/pdfes
+cape.sty
 Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/ltxcmds/ltxcmds
+.sty
 Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
-Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/pdftexcmds/pdft
+excmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/infwarerr/infwa
+rerr.sty
 Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
 )
 Package pdftexcmds Info: \pdf@primitive is available.
 Package pdftexcmds Info: \pdf@ifprimitive is available.
 Package pdftexcmds Info: \pdfdraftmode found.
-)) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+))
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/hycolor/hycolor.s
+ty
 Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty
-Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/hyperref/nameref.
+sty
+Package: nameref 2023-11-26 v2.56 Cross-referencing by name of section
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/refcount/refcount
+.sty
 Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/gettitlestring/
+gettitlestring.sty
 Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/kvoptions/kvoptio
+ns.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count300
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
-Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count301
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
-Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+\c@section@level=\count284
 )
-\@linkdim=\dimen182
-\Hy@linkcounter=\count302
-\Hy@pagecounter=\count303
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
-File: pd1enc.def 2026-06-17 v7.01r Hyperref: PDFDocEncoding definition (HO)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/etoolbox/etoolbox
+.sty
+Package: etoolbox 2020/10/05 v2.5k e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count285
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/stringenc/strin
+genc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen172
+\Hy@linkcounter=\count286
+\Hy@pagecounter=\count287
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/hyperref/pd1enc.d
+ef
+File: pd1enc.def 2024-07-10 v7.01j Hyperref: PDFDocEncoding definition (HO)
 Now handling font encoding PD1 ...
 ... no UTF-8 mapping file for font encoding PD1
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/intcalc/intcalc
+.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count304
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
-File: puenc.def 2026-06-17 v7.01r Hyperref: PDF Unicode definition (HO)
+\Hy@SavedSpaceFactor=\count288
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/hyperref/puenc.de
+f
+File: puenc.def 2024-07-10 v7.01j Hyperref: PDF Unicode definition (HO)
 Now handling font encoding PU ...
 ... no UTF-8 mapping file for font encoding PU
 )
-Package hyperref Info: Hyper figures OFF on input line 4199.
-Package hyperref Info: Link nesting OFF on input line 4204.
-Package hyperref Info: Hyper index ON on input line 4207.
-Package hyperref Info: Plain pages OFF on input line 4214.
-Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Hyper figures OFF on input line 4157.
+Package hyperref Info: Link nesting OFF on input line 4162.
+Package hyperref Info: Hyper index ON on input line 4165.
+Package hyperref Info: Plain pages OFF on input line 4172.
+Package hyperref Info: Backreferencing OFF on input line 4177.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
-Package hyperref Info: Bookmarks ON on input line 4466.
-\c@Hy@tempcnt=\count305
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/url/url.sty
+Package hyperref Info: Bookmarks ON on input line 4424.
+\c@Hy@tempcnt=\count289
+ (/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/url/url.sty
 \Urlmuskip=\muskip17
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
-LaTeX Info: Redefining \url on input line 4805.
-\XeTeXLinkMargin=\dimen183
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+LaTeX Info: Redefining \url on input line 4763.
+\XeTeXLinkMargin=\dimen173
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/bitset/bitset.s
+ty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
-Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/bigintcalc/bigi
+ntcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
 ))
-\Fld@menulength=\count306
-\Field@Width=\dimen184
-\Fld@charsize=\dimen185
-Package hyperref Info: Hyper figures OFF on input line 6091.
-Package hyperref Info: Link nesting OFF on input line 6096.
-Package hyperref Info: Hyper index ON on input line 6099.
-Package hyperref Info: backreferencing OFF on input line 6106.
-Package hyperref Info: Link coloring OFF on input line 6111.
-Package hyperref Info: Link coloring with OCG OFF on input line 6116.
-Package hyperref Info: PDF/A mode OFF on input line 6121.
-\Hy@abspage=\count307
-\c@Item=\count308
-\c@Hfootnote=\count309
+\Fld@menulength=\count290
+\Field@Width=\dimen174
+\Fld@charsize=\dimen175
+Package hyperref Info: Hyper figures OFF on input line 6042.
+Package hyperref Info: Link nesting OFF on input line 6047.
+Package hyperref Info: Hyper index ON on input line 6050.
+Package hyperref Info: backreferencing OFF on input line 6057.
+Package hyperref Info: Link coloring OFF on input line 6062.
+Package hyperref Info: Link coloring with OCG OFF on input line 6067.
+Package hyperref Info: PDF/A mode OFF on input line 6072.
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/atbegshi-ltx
+.sty
+Package: atbegshi-ltx 2021/01/10 v1.0c Emulation of the original atbegshi
+package with kernel methods
+)
+\Hy@abspage=\count291
+\c@Item=\count292
+\c@Hfootnote=\count293
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
-File: hpdftex.def 2026-06-17 v7.01r Hyperref driver for pdfTeX
-\Fld@listcount=\count310
-\c@bookmark@seq@number=\count311
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
-Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/hyperref/hpdftex.
+def
+File: hpdftex.def 2024-07-10 v7.01j Hyperref driver for pdfTeX
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/atveryend-lt
+x.sty
+Package: atveryend-ltx 2020/08/19 v1.0a Emulation of the original atveryend pac
+kage
+with kernel methods
+)
+\Fld@listcount=\count294
+\c@bookmark@seq@number=\count295
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/rerunfilecheck/re
+runfilecheck.sty
+Package: rerunfilecheck 2022-07-10 v1.10 Rerun checks for auxiliary files (HO)
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/generic/uniquecounter/u
+niquecounter.sty
 Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
 )
-Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+85.
 )
 \Hy@SectionHShift=\skip57
 )
@@ -257,20 +343,24 @@ Package hyperref Info: Option `colorlinks' set `true' on input line 1471.
 Package hyperref Info: Option `breaklinks' set `true' on input line 1471.
 Package hyperref Info: Option `plainpages' set `false' on input line 1471.
 Package hyperref Info: Option `bookmarksopen' set `true' on input line 1471.
-Package hyperref Info: Option `bookmarksnumbered' set `false' on input line 1471.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/wrapfig/wrapfig.sty
-\wrapoverhang=\dimen186
-\WF@size=\dimen187
-\c@WF@wrappedlines=\count312
-\WF@box=\box70
+Package hyperref Info: Option `bookmarksnumbered' set `false' on input line 147
+1.
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/wrapfig/wrapfig.s
+ty
+\wrapoverhang=\dimen176
+\WF@size=\dimen177
+\c@WF@wrappedlines=\count296
+\WF@box=\box69
 \WF@everypar=\toks23
 Package: wrapfig 2003/01/31  v 3.6
 )
-\wraplines=\count313
-\@authorfigbox=\box71
+\wraplines=\count297
+\@authorfigbox=\box70
 \@authorfigboxdim=\skip58
 \biofigadjskip=\skip59
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amscls/amsthm.sty
 Package: amsthm 2020/05/29 v2.20.6
 \thm@style=\toks24
 \thm@bodyfont=\toks25
@@ -281,224 +371,117 @@ Package: amsthm 2020/05/29 v2.20.6
 \thm@postskip=\skip61
 \thm@headsep=\skip62
 \dth@everypar=\toks29
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/base/fix-cm.sty
+) (/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/fix-cm.sty
 Package: fix-cm 2020/11/24 v1.1t fixes to LaTeX
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/base/ts1enc.def
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/ts1enc.def
 File: ts1enc.def 2001/06/05 v3.0e (jk/car/fm) Standard LaTeX file
 LaTeX Font Info:    Redeclaring font encoding TS1 on input line 47.
-LaTeX Encoding Info:    Redeclaring text command \capitalcedilla (encoding TS1) on input line 49.
-LaTeX Encoding Info:    Redeclaring text command \capitalogonek (encoding TS1) on input line 52.
-LaTeX Encoding Info:    Redeclaring text command \capitalgrave (encoding TS1) on input line 55.
-LaTeX Encoding Info:    Redeclaring text command \capitalacute (encoding TS1) on input line 56.
-LaTeX Encoding Info:    Redeclaring text command \capitalcircumflex (encoding TS1) on input line 57.
-LaTeX Encoding Info:    Redeclaring text command \capitaltilde (encoding TS1) on input line 58.
-LaTeX Encoding Info:    Redeclaring text command \capitaldieresis (encoding TS1) on input line 59.
-LaTeX Encoding Info:    Redeclaring text command \capitalhungarumlaut (encoding TS1) on input line 60.
-LaTeX Encoding Info:    Redeclaring text command \capitalring (encoding TS1) on input line 61.
-LaTeX Encoding Info:    Redeclaring text command \capitalcaron (encoding TS1) on input line 62.
-LaTeX Encoding Info:    Redeclaring text command \capitalbreve (encoding TS1) on input line 63.
-LaTeX Encoding Info:    Redeclaring text command \capitalmacron (encoding TS1) on input line 64.
-LaTeX Encoding Info:    Redeclaring text command \capitaldotaccent (encoding TS1) on input line 65.
-LaTeX Encoding Info:    Redeclaring text command \t (encoding TS1) on input line 66.
-LaTeX Encoding Info:    Redeclaring text command \capitaltie (encoding TS1) on input line 67.
-LaTeX Encoding Info:    Redeclaring text command \newtie (encoding TS1) on input line 68.
-LaTeX Encoding Info:    Redeclaring text command \capitalnewtie (encoding TS1) on input line 69.
-LaTeX Encoding Info:    Redeclaring text symbol \textcapitalcompwordmark (encoding TS1) on input line 70.
-LaTeX Encoding Info:    Redeclaring text symbol \textascendercompwordmark (encoding TS1) on input line 71.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightbase (encoding TS1) on input line 72.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotestraightdblbase (encoding TS1) on input line 73.
-LaTeX Encoding Info:    Redeclaring text symbol \texttwelveudash (encoding TS1) on input line 74.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreequartersemdash (encoding TS1) on input line 75.
-LaTeX Encoding Info:    Redeclaring text symbol \textleftarrow (encoding TS1) on input line 76.
-LaTeX Encoding Info:    Redeclaring text symbol \textrightarrow (encoding TS1) on input line 77.
-LaTeX Encoding Info:    Redeclaring text symbol \textblank (encoding TS1) on input line 78.
-LaTeX Encoding Info:    Redeclaring text symbol \textdollar (encoding TS1) on input line 79.
-LaTeX Encoding Info:    Redeclaring text symbol \textquotesingle (encoding TS1) on input line 80.
-LaTeX Encoding Info:    Redeclaring text command \textasteriskcentered (encoding TS1) on input line 81.
-LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphen (encoding TS1) on input line 92.
-LaTeX Encoding Info:    Redeclaring text symbol \textfractionsolidus (encoding TS1) on input line 93.
-LaTeX Encoding Info:    Redeclaring text symbol \textzerooldstyle (encoding TS1) on input line 94.
-LaTeX Encoding Info:    Redeclaring text symbol \textoneoldstyle (encoding TS1) on input line 95.
-LaTeX Encoding Info:    Redeclaring text symbol \texttwooldstyle (encoding TS1) on input line 96.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreeoldstyle (encoding TS1) on input line 97.
-LaTeX Encoding Info:    Redeclaring text symbol \textfouroldstyle (encoding TS1) on input line 98.
-LaTeX Encoding Info:    Redeclaring text symbol \textfiveoldstyle (encoding TS1) on input line 99.
-LaTeX Encoding Info:    Redeclaring text symbol \textsixoldstyle (encoding TS1) on input line 100.
-LaTeX Encoding Info:    Redeclaring text symbol \textsevenoldstyle (encoding TS1) on input line 101.
-LaTeX Encoding Info:    Redeclaring text symbol \texteightoldstyle (encoding TS1) on input line 102.
-LaTeX Encoding Info:    Redeclaring text symbol \textnineoldstyle (encoding TS1) on input line 103.
-LaTeX Encoding Info:    Redeclaring text symbol \textlangle (encoding TS1) on input line 104.
-LaTeX Encoding Info:    Redeclaring text symbol \textminus (encoding TS1) on input line 105.
-LaTeX Encoding Info:    Redeclaring text symbol \textrangle (encoding TS1) on input line 106.
-LaTeX Encoding Info:    Redeclaring text symbol \textmho (encoding TS1) on input line 107.
-LaTeX Encoding Info:    Redeclaring text symbol \textbigcircle (encoding TS1) on input line 108.
-LaTeX Encoding Info:    Redeclaring text command \textcircled (encoding TS1) on input line 109.
-LaTeX Encoding Info:    Redeclaring text symbol \textohm (encoding TS1) on input line 115.
-LaTeX Encoding Info:    Redeclaring text symbol \textlbrackdbl (encoding TS1) on input line 116.
-LaTeX Encoding Info:    Redeclaring text symbol \textrbrackdbl (encoding TS1) on input line 117.
-LaTeX Encoding Info:    Redeclaring text symbol \textuparrow (encoding TS1) on input line 118.
-LaTeX Encoding Info:    Redeclaring text symbol \textdownarrow (encoding TS1) on input line 119.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciigrave (encoding TS1) on input line 120.
-LaTeX Encoding Info:    Redeclaring text symbol \textborn (encoding TS1) on input line 121.
-LaTeX Encoding Info:    Redeclaring text symbol \textdivorced (encoding TS1) on input line 122.
-LaTeX Encoding Info:    Redeclaring text symbol \textdied (encoding TS1) on input line 123.
-LaTeX Encoding Info:    Redeclaring text symbol \textleaf (encoding TS1) on input line 124.
-LaTeX Encoding Info:    Redeclaring text symbol \textmarried (encoding TS1) on input line 125.
-LaTeX Encoding Info:    Redeclaring text symbol \textmusicalnote (encoding TS1) on input line 126.
-LaTeX Encoding Info:    Redeclaring text symbol \texttildelow (encoding TS1) on input line 127.
-LaTeX Encoding Info:    Redeclaring text symbol \textdblhyphenchar (encoding TS1) on input line 128.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciibreve (encoding TS1) on input line 129.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciicaron (encoding TS1) on input line 130.
-LaTeX Encoding Info:    Redeclaring text symbol \textacutedbl (encoding TS1) on input line 131.
-LaTeX Encoding Info:    Redeclaring text symbol \textgravedbl (encoding TS1) on input line 132.
-LaTeX Encoding Info:    Redeclaring text symbol \textdagger (encoding TS1) on input line 133.
-LaTeX Encoding Info:    Redeclaring text symbol \textdaggerdbl (encoding TS1) on input line 134.
-LaTeX Encoding Info:    Redeclaring text symbol \textbardbl (encoding TS1) on input line 135.
-LaTeX Encoding Info:    Redeclaring text symbol \textperthousand (encoding TS1) on input line 136.
-LaTeX Encoding Info:    Redeclaring text symbol \textbullet (encoding TS1) on input line 137.
-LaTeX Encoding Info:    Redeclaring text symbol \textcelsius (encoding TS1) on input line 138.
-LaTeX Encoding Info:    Redeclaring text symbol \textdollaroldstyle (encoding TS1) on input line 139.
-LaTeX Encoding Info:    Redeclaring text symbol \textcentoldstyle (encoding TS1) on input line 140.
-LaTeX Encoding Info:    Redeclaring text symbol \textflorin (encoding TS1) on input line 141.
-LaTeX Encoding Info:    Redeclaring text symbol \textcolonmonetary (encoding TS1) on input line 142.
-LaTeX Encoding Info:    Redeclaring text symbol \textwon (encoding TS1) on input line 143.
-LaTeX Encoding Info:    Redeclaring text symbol \textnaira (encoding TS1) on input line 144.
-LaTeX Encoding Info:    Redeclaring text symbol \textguarani (encoding TS1) on input line 145.
-LaTeX Encoding Info:    Redeclaring text symbol \textpeso (encoding TS1) on input line 146.
-LaTeX Encoding Info:    Redeclaring text symbol \textlira (encoding TS1) on input line 147.
-LaTeX Encoding Info:    Redeclaring text symbol \textrecipe (encoding TS1) on input line 148.
-LaTeX Encoding Info:    Redeclaring text symbol \textinterrobang (encoding TS1) on input line 149.
-LaTeX Encoding Info:    Redeclaring text symbol \textinterrobangdown (encoding TS1) on input line 150.
-LaTeX Encoding Info:    Redeclaring text symbol \textdong (encoding TS1) on input line 151.
-LaTeX Encoding Info:    Redeclaring text symbol \texttrademark (encoding TS1) on input line 152.
-LaTeX Encoding Info:    Redeclaring text symbol \textpertenthousand (encoding TS1) on input line 153.
-LaTeX Encoding Info:    Redeclaring text symbol \textpilcrow (encoding TS1) on input line 154.
-LaTeX Encoding Info:    Redeclaring text symbol \textbaht (encoding TS1) on input line 155.
-LaTeX Encoding Info:    Redeclaring text symbol \textnumero (encoding TS1) on input line 156.
-LaTeX Encoding Info:    Redeclaring text symbol \textdiscount (encoding TS1) on input line 157.
-LaTeX Encoding Info:    Redeclaring text symbol \textestimated (encoding TS1) on input line 158.
-LaTeX Encoding Info:    Redeclaring text symbol \textopenbullet (encoding TS1) on input line 159.
-LaTeX Encoding Info:    Redeclaring text symbol \textservicemark (encoding TS1) on input line 160.
-LaTeX Encoding Info:    Redeclaring text symbol \textlquill (encoding TS1) on input line 161.
-LaTeX Encoding Info:    Redeclaring text symbol \textrquill (encoding TS1) on input line 162.
-LaTeX Encoding Info:    Redeclaring text symbol \textcent (encoding TS1) on input line 163.
-LaTeX Encoding Info:    Redeclaring text symbol \textsterling (encoding TS1) on input line 164.
-LaTeX Encoding Info:    Redeclaring text symbol \textcurrency (encoding TS1) on input line 165.
-LaTeX Encoding Info:    Redeclaring text symbol \textyen (encoding TS1) on input line 166.
-LaTeX Encoding Info:    Redeclaring text symbol \textbrokenbar (encoding TS1) on input line 167.
-LaTeX Encoding Info:    Redeclaring text symbol \textsection (encoding TS1) on input line 168.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciidieresis (encoding TS1) on input line 169.
-LaTeX Encoding Info:    Redeclaring text symbol \textcopyright (encoding TS1) on input line 170.
-LaTeX Encoding Info:    Redeclaring text symbol \textordfeminine (encoding TS1) on input line 171.
-LaTeX Encoding Info:    Redeclaring text symbol \textcopyleft (encoding TS1) on input line 172.
-LaTeX Encoding Info:    Redeclaring text symbol \textlnot (encoding TS1) on input line 173.
-LaTeX Encoding Info:    Redeclaring text symbol \textcircledP (encoding TS1) on input line 174.
-LaTeX Encoding Info:    Redeclaring text symbol \textregistered (encoding TS1) on input line 175.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciimacron (encoding TS1) on input line 176.
-LaTeX Encoding Info:    Redeclaring text symbol \textdegree (encoding TS1) on input line 177.
-LaTeX Encoding Info:    Redeclaring text symbol \textpm (encoding TS1) on input line 178.
-LaTeX Encoding Info:    Redeclaring text symbol \texttwosuperior (encoding TS1) on input line 179.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreesuperior (encoding TS1) on input line 180.
-LaTeX Encoding Info:    Redeclaring text symbol \textasciiacute (encoding TS1) on input line 181.
-LaTeX Encoding Info:    Redeclaring text symbol \textmu (encoding TS1) on input line 182.
-LaTeX Encoding Info:    Redeclaring text symbol \textparagraph (encoding TS1) on input line 183.
-LaTeX Encoding Info:    Redeclaring text symbol \textperiodcentered (encoding TS1) on input line 184.
-LaTeX Encoding Info:    Redeclaring text symbol \textreferencemark (encoding TS1) on input line 185.
-LaTeX Encoding Info:    Redeclaring text symbol \textonesuperior (encoding TS1) on input line 186.
-LaTeX Encoding Info:    Redeclaring text symbol \textordmasculine (encoding TS1) on input line 187.
-LaTeX Encoding Info:    Redeclaring text symbol \textsurd (encoding TS1) on input line 188.
-LaTeX Encoding Info:    Redeclaring text symbol \textonequarter (encoding TS1) on input line 189.
-LaTeX Encoding Info:    Redeclaring text symbol \textonehalf (encoding TS1) on input line 190.
-LaTeX Encoding Info:    Redeclaring text symbol \textthreequarters (encoding TS1) on input line 191.
-LaTeX Encoding Info:    Redeclaring text symbol \texteuro (encoding TS1) on input line 192.
-LaTeX Encoding Info:    Redeclaring text symbol \texttimes (encoding TS1) on input line 193.
-LaTeX Encoding Info:    Redeclaring text symbol \textdiv (encoding TS1) on input line 194.
-)) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty
+))
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip63
 \bibsep=\skip64
 LaTeX Info: Redefining \cite on input line 694.
-\c@NAT@ctr=\count314
-)) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
-Package: amsmath 2026/05/19 v2.18d AMS math features
+\c@NAT@ctr=\count298
+))
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsmath/amsmath.s
+ty
+Package: amsmath 2024/05/23 v2.17q AMS math features
 \@mathmargin=\skip65
 
 For additional information on amsmath, use the `?' option.
-(/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
-Package: amstext 2024/11/17 v2.01 AMS text
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsmath/amstext.s
+ty
+Package: amstext 2021/08/26 v2.01 AMS text
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsmath/amsgen.st
+y
 File: amsgen.sty 1999/11/30 v2.0 generic functions
 \@emptytoks=\toks30
-\ex@=\dimen188
-)) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+\ex@=\dimen178
+))
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsmath/amsbsy.st
+y
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen189
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+\pmbraise@=\dimen179
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsmath/amsopn.st
+y
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count315
+\inf@bad=\count299
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count316
-\leftroot@=\count317
+\uproot@=\count300
+\leftroot@=\count301
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count318
-\DOTSCASE@=\count319
+\classnum@=\count302
+\DOTSCASE@=\count303
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
-\Mathstrutbox@=\box72
-\strutbox@=\box73
+\Mathstrutbox@=\box71
+\strutbox@=\box72
 LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen190
+\big@size=\dimen180
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count320
+\macc@depth=\count304
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count321
+\c@MaxMatrixCols=\count305
 \dotsspace@=\muskip18
-\c@parentequation=\count322
-\dspbrk@lvl=\count323
+\c@parentequation=\count306
+\dspbrk@lvl=\count307
 \tag@help=\toks31
-\row@=\count324
-\column@=\count325
-\maxfields@=\count326
+\row@=\count308
+\column@=\count309
+\maxfields@=\count310
 \andhelp@=\toks32
-\eqnshift@=\dimen191
-\alignsep@=\dimen192
-\tagshift@=\dimen193
-\tagwidth@=\dimen194
-\totwidth@=\dimen195
-\lineht@=\dimen196
+\eqnshift@=\dimen181
+\alignsep@=\dimen182
+\tagshift@=\dimen183
+\tagwidth@=\dimen184
+\totwidth@=\dimen185
+\lineht@=\dimen186
 \@envbody=\toks33
 \multlinegap=\skip66
 \multlinetaggap=\skip67
 \mathdisplay@stack=\toks34
-LaTeX Info: Redefining \[ on input line 2965.
-LaTeX Info: Redefining \] on input line 2966.
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
+LaTeX Info: Redefining \[ on input line 2953.
+LaTeX Info: Redefining \] on input line 2954.
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsfonts/amssymb.
+sty
 Package: amssymb 2013/01/14 v3.01 AMS font symbols
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsfonts/amsfonts
+.sty
 Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
 \symAMSa=\mathgroup4
 \symAMSb=\mathgroup5
 LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
 LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
 (Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
-)) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+))
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/xcolor/xcolor.sty
 Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics-cfg/colo
+r.cfg
 File: color.cfg 2016/01/02 v1.6 sample color configuration
 )
 Package xcolor Info: Driver file: pdftex.def on input line 274.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/graphics/mathcolo
+r.ltx)
 Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
 Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
 Package xcolor Info: Model `RGB' extended on input line 1365.
@@ -508,36 +491,46 @@ Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
 Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
 Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
 Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/base/textcomp.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/base/textcomp.sty
 Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/ncctools/manyfoot.sty
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/ncctools/manyfoot
+.sty
 Package: manyfoot 2019/08/03 v1.11 Many Footnote Levels Package (NCC)
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/ncctools/nccfoots.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/ncctools/nccfoots
+.sty
 Package: nccfoots 2005/02/03 v1.2 NCC Footnotes Package (NCC)
 )
-\MFL@columnwidth=\dimen197
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+\MFL@columnwidth=\dimen187
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/booktabs/booktabs
+.sty
 Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
-\heavyrulewidth=\dimen198
-\lightrulewidth=\dimen199
-\cmidrulewidth=\dimen256
-\belowrulesep=\dimen257
-\belowbottomsep=\dimen258
-\aboverulesep=\dimen259
-\abovetopsep=\dimen260
-\cmidrulesep=\dimen261
-\cmidrulekern=\dimen262
-\defaultaddspace=\dimen263
-\@cmidla=\count327
-\@cmidlb=\count328
-\@aboverulesep=\dimen264
-\@belowrulesep=\dimen265
-\@thisruleclass=\count329
-\@lastruleclass=\count330
-\@thisrulewidth=\dimen266
-) (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
-File: l3backend-pdftex.def 2026-07-20 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count331
+\heavyrulewidth=\dimen188
+\lightrulewidth=\dimen189
+\cmidrulewidth=\dimen190
+\belowrulesep=\dimen191
+\belowbottomsep=\dimen192
+\aboverulesep=\dimen193
+\abovetopsep=\dimen194
+\cmidrulesep=\dimen195
+\cmidrulekern=\dimen196
+\defaultaddspace=\dimen197
+\@cmidla=\count311
+\@cmidlb=\count312
+\@aboverulesep=\dimen198
+\@belowrulesep=\dimen199
+\@thisruleclass=\count313
+\@lastruleclass=\count314
+\@thisrulewidth=\dimen256
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/l3backend/l3backe
+nd-pdftex.def
+File: l3backend-pdftex.def 2024-05-08 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count315
+\l__pdf_internal_box=\box73
 ) (./netperturb.aux)
 \openout1 = `netperturb.aux'.
 
@@ -595,11 +588,32 @@ LaTeX Font Info:    ... okay on input line 48.
 * \@reversemargintrue
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-(/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/context/base/mkii/supp-
+pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count316
+\scratchdimen=\dimen257
+\scratchbox=\box74
+\nofMPsegments=\count317
+\nofMParguments=\count318
+\everyMPshowfont=\toks35
+\MPscratchCnt=\count319
+\MPscratchDim=\dimen258
+\MPnumerator=\count320
+\makeMPintoPDFobject=\count321
+\everyMPtoPDFconversion=\toks36
+)
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/epstopdf-pkg/epst
+opdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/latexconfig/epsto
+pdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
 ))
 LaTeX Info: Redefining \S on input line 48.
 LaTeX Font Info:    Redeclaring symbol font `AMSa' on input line 48.
@@ -614,140 +628,219 @@ Package hyperref Info: Link coloring ON on input line 48.
 
 LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 72.
 LaTeX Font Info:    Trying to load font information for U+msa on input line 72.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
 LaTeX Font Info:    Trying to load font information for U+msb on input line 72.
- (/home/diego-coelho/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+
+(/opt/npad/shared/libraries/texlive-full/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 72.
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 72
+.
+
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [1
 
-{/home/diego-coelho/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 72.
-LaTeX Font Info:    Calculating math sizes for size <> on input line 72.
-<Fig/fig1_metro.pdf, id=140, 1219.55624pt x 627.84563pt>
+
+
+pdfTeX warning: pdflatex (file pdftex.map): cannot open font map file
+]
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 72
+.
+
+
+pdfTeX warning: pdflatex (file ./Fig/fig1_metro.pdf): PDF inclusion: found PDF 
+version <1.7>, but at most version <1.5> allowed
+<Fig/fig1_metro.pdf, id=145, 1219.55624pt x 627.84563pt>
 File: Fig/fig1_metro.pdf Graphic file (type pdf)
 <use Fig/fig1_metro.pdf>
 Package pdftex.def Info: Fig/fig1_metro.pdf  used on input line 89.
 (pdftex.def)             Requested size: 372.0pt x 191.507pt.
+
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2]
 LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 103.
 
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [3 <./Fig/fig1_metro.pdf>]
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4]
-<Fig/fig2_zeng_overview.pdf, id=207, 519.9425pt x 447.6725pt>
-File: Fig/fig2_zeng_overview.pdf Graphic file (type pdf)
-<use Fig/fig2_zeng_overview.pdf>
-Package pdftex.def Info: Fig/fig2_zeng_overview.pdf  used on input line 153.
+<Fig/fig2_zeng_overview_genie3.pdf, id=216, 519.9425pt x 447.6725pt>
+File: Fig/fig2_zeng_overview_genie3.pdf Graphic file (type pdf)
+<use Fig/fig2_zeng_overview_genie3.pdf>
+Package pdftex.def Info: Fig/fig2_zeng_overview_genie3.pdf  used on input line 
+153.
 (pdftex.def)             Requested size: 372.00201pt x 320.29517pt.
+
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5]
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [6 <./Fig/fig2_zeng_overview.pdf>]
-<Fig/fig3_zeng_stem.pdf, id=271, 519.9425pt x 621.32124pt>
-File: Fig/fig3_zeng_stem.pdf Graphic file (type pdf)
-<use Fig/fig3_zeng_stem.pdf>
-Package pdftex.def Info: Fig/fig3_zeng_stem.pdf  used on input line 169.
+ [6 <./Fig/fig2_zeng_overview_genie3.pdf>]
+<Fig/fig3_zeng_stem_genie3.pdf, id=279, 519.9425pt x 621.32124pt>
+File: Fig/fig3_zeng_stem_genie3.pdf Graphic file (type pdf)
+<use Fig/fig3_zeng_stem_genie3.pdf>
+Package pdftex.def Info: Fig/fig3_zeng_stem_genie3.pdf  used on input line 169.
+
 (pdftex.def)             Requested size: 346.884pt x 414.51968pt.
+
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [7]
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [8 <./Fig/fig3_zeng_stem.pdf>]
-<Fig/fig4_zeng_malignant.pdf, id=320, 519.9425pt x 549.05125pt>
-File: Fig/fig4_zeng_malignant.pdf Graphic file (type pdf)
-<use Fig/fig4_zeng_malignant.pdf>
-Package pdftex.def Info: Fig/fig4_zeng_malignant.pdf  used on input line 183.
+ [8 <./Fig/fig3_zeng_stem_genie3.pdf>]
+<Fig/fig4_zeng_malignant_genie3.pdf, id=328, 519.9425pt x 549.05125pt>
+File: Fig/fig4_zeng_malignant_genie3.pdf Graphic file (type pdf)
+<use Fig/fig4_zeng_malignant_genie3.pdf>
+Package pdftex.def Info: Fig/fig4_zeng_malignant_genie3.pdf  used on input line
+ 183.
 (pdftex.def)             Requested size: 372.00201pt x 392.82838pt.
+
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [9]
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [10 <./Fig/fig4_zeng_malignant.pdf>]
-<Fig/fig2_vangalen_genie3.pdf, id=361, 512.91624pt x 433.62pt>
+ [10 <./Fig/fig4_zeng_malignant_genie3.pdf>]
+<Fig/fig2_vangalen_genie3.pdf, id=369, 512.91624pt x 433.62pt>
 File: Fig/fig2_vangalen_genie3.pdf Graphic file (type pdf)
 <use Fig/fig2_vangalen_genie3.pdf>
-Package pdftex.def Info: Fig/fig2_vangalen_genie3.pdf  used on input line 197.
+Package pdftex.def Info: Fig/fig2_vangalen_genie3.pdf  used on input line 201.
 (pdftex.def)             Requested size: 371.99954pt x 314.48885pt.
+
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [11]
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [12 <./Fig/fig2_vangalen_genie3.pdf>]
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
 
 Package hyperref Warning: Difference (4) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 255.
+(hyperref)                than one, level fixed on input line 259.
 
 
 Package hyperref Warning: Difference (3) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 260.
+(hyperref)                than one, level fixed on input line 264.
 
 
-Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 263.
 
 
-Underfull \hbox (badness 1107) in paragraph at lines 275--276
- []\OT1/cmr/bx/n/10.03749 Authors' con-tri-bu-tions.[][] []\OT1/cmr/m/n/10 [TODO: e.g. D.M.-C.: Con-cep-tu-al-iza-tion, Soft-ware,
- []
-
-(./netperturb.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [14]
+
+Package hyperref Warning: Difference (2) between bookmark levels is greater 
+(hyperref)                than one, level fixed on input line 267.
+
+
+Underfull \hbox (badness 1107) in paragraph at lines 279--280
+ []\OT1/cmr/bx/n/10.03749 Authors' con-tri-bu-tions.[][] []\OT1/cmr/m/n/10 [TOD
+O: e.g. D.M.-C.: Con-cep-tu-al-iza-tion, Soft-ware,
+ []
+
+(./netperturb.bbl
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [15]
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [16])
+
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [17] (./netperturb.aux)
+ [17]
+(./netperturb.aux)
  ***********
-LaTeX2e <2026-06-01>
-L3 programming layer <2026-07-20>
+LaTeX2e <2024-06-01> patch level 2
+L3 programming layer <2024-09-10>
  ***********
 Package rerunfilecheck Info: File `netperturb.out' has not changed.
-(rerunfilecheck)             Checksum: CE3FD1BD3AF060735C7E73EA3C5C2E51;5585.
+(rerunfilecheck)             Checksum: D4B44CADC314EE9A860C738ED7243273;5977.
  ) 
 Here is how much of TeX's memory you used:
- 12315 strings out of 469149
- 192012 string characters out of 5460013
- 623226 words of memory out of 5000000
- 41060 multiletter control sequences out of 15000+600000
- 658743 words of font info for 159 fonts, out of 8000000 for 9000
- 24 hyphenation exceptions out of 8191
- 89i,9n,93p,1615b,629s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></home/diego-coelho/.TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb>
-Output written on netperturb.pdf (17 pages, 629002 bytes).
+ 12614 strings out of 473579
+ 197787 string characters out of 5720185
+ 605677 words of memory out of 5000000
+ 35231 multiletter control sequences out of 15000+600000
+ 584489 words of font info for 137 fonts, out of 8000000 for 9000
+ 1151 hyphenation exceptions out of 8191
+ 90i,10n,93p,1615b,615s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/c
+m/dpi600/cmbx10.pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/pu
+blic/cm/cmti8.600pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/p
+ublic/cm/cmmi8.600pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts
+/pk/ljfour/public/cm/dpi600/cmsy7.pk> </opt/npad/shared/libraries/texlive-full/
+texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr6.pk> </opt/npad/shared/librarie
+s/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmti10.pk> </opt/npa
+d/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr
+7.pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/publi
+c/cm/dpi600/cmmi10.pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/font
+s/pk/ljfour/public/cm/dpi600/cmsy10.pk> </home/lgdqamorim/.texlive2024/texmf-va
+r/fonts/pk/ljfour/public/cm/cmsy8.600pk> </home/lgdqamorim/.texlive2024/texmf-v
+ar/fonts/pk/ljfour/public/cm/cmtt8.600pk> </opt/npad/shared/libraries/texlive-f
+ull/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr8.pk> </home/lgdqamorim/.tex
+live2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx8.600pk> </home/lgdqamorim/.te
+xlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmtt10.602pk> </home/lgdqamorim/.
+texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx12.602pk> </home/lgdqamorim
+/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx12.703pk> </opt/npad/shar
+ed/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr8.pk> 
+</home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx8.602pk>
+ </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/
+dpi600/cmr10.pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/publi
+c/cm/cmr9.602pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/publi
+c/cm/cmbx9.602pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/publ
+ic/cm/cmr10.662pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/pub
+lic/cm/cmr7.662pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/pub
+lic/cm/cmr8.632pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk
+/ljfour/public/cm/dpi600/cmr12.pk> </home/lgdqamorim/.texlive2024/texmf-var/fon
+ts/pk/ljfour/public/cm/cmr17.592pk>
+Output written on netperturb.pdf (17 pages, 561493 bytes).
 PDF statistics:
- 586 PDF objects out of 1000 (max. 8388607)
- 475 compressed objects within 5 object streams
- 78 named destinations out of 1000 (max. 500000)
- 258 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1236 PDF objects out of 1440 (max. 8388607)
+ 522 compressed objects within 6 object streams
+ 79 named destinations out of 1000 (max. 500000)
+ 266 words of extra memory for PDF output out of 10000 (max. 10000000)
 

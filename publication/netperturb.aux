@@ -34,14 +34,13 @@
 \@writefile{toc}{\contentsline {subsection}{Report}{4}{section*.7}\protected@file@percent }
 \citation{Zeng2025bonemarrowmap}
 \citation{BeneytoCalabuig2023aml,Lasry2023aml,Naldini2023aml,vanGalen2019aml}
-\citation{Yu2025scmalignantfinder}
 \citation{Zeng2025bonemarrowmap}
 \@writefile{toc}{\contentsline {subsection}{Reproducibility and deployment}{5}{section*.8}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{Results}{5}{section*.9}\protected@file@percent }
 \newlabel{sec:results}{{2}{5}{Results}{section*.9}{}}
 \@writefile{toc}{\contentsline {subsection}{Four AML cohorts processed with one command each}{5}{section*.10}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {Four AML cohorts: design, reproducibility and network-size offsets} (cohorts of the \citet  {Zeng2025bonemarrowmap} atlas; GENIE3 networks, antagonist mode, 55 targets). (A) Identities scored per cohort, normal (N) and malignant (M, scMalignantFinder call), coloured by the number of cells the identity's network was built from; grey, not scored. (B) Mean $\log _{10}$ score of each target in one cohort against its mean over the other three; dashed line, identity. (C) Share of the variance of $\log _{10}$ scores explained by the target, by the identity, and left as the target $\times $ identity residual. (D) Identity-wide offset, the identity effect of a target + identity decomposition of $\log _{10}$ scores, against the number of cells in the identity's network; filled, malignant; dashed line, least-squares fit over all cohorts. (E) Spearman correlation over the six pairs of cohorts for the target mean, the identity offset and the target-specific effect (12 identities scored in every cohort), and for stem specificity (Fig.~\ref {fig:stem}B); bars, medians.}}{6}{figure.2}\protected@file@percent }
-\newlabel{fig:cohorts}{{2}{6}{\textbf {Four AML cohorts: design, reproducibility and network-size offsets} (cohorts of the \citet {Zeng2025bonemarrowmap} atlas; GENIE3 networks, antagonist mode, 55 targets). (A) Identities scored per cohort, normal (N) and malignant (M, scMalignantFinder call), coloured by the number of cells the identity's network was built from; grey, not scored. (B) Mean $\log _{10}$ score of each target in one cohort against its mean over the other three; dashed line, identity. (C) Share of the variance of $\log _{10}$ scores explained by the target, by the identity, and left as the target $\times $ identity residual. (D) Identity-wide offset, the identity effect of a target + identity decomposition of $\log _{10}$ scores, against the number of cells in the identity's network; filled, malignant; dashed line, least-squares fit over all cohorts. (E) Spearman correlation over the six pairs of cohorts for the target mean, the identity offset and the target-specific effect (12 identities scored in every cohort), and for stem specificity (Fig.~\ref {fig:stem}B); bars, medians}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {Four AML cohorts: design, reproducibility and network-size offsets} (cohorts of the \citet  {Zeng2025bonemarrowmap} atlas; GENIE3 networks, antagonist mode, 55 targets). (A) Identities scored per cohort, normal (N) and malignant (M, each cohort's own published call), coloured by the number of cells the identity's network was built from; grey, not scored. (B) Mean $\log _{10}$ score of each target in one cohort against its mean over the other three; dashed line, identity. (C) Share of the variance of $\log _{10}$ scores explained by the target, by the identity, and left as the target $\times $ identity residual. (D) Identity-wide offset, the identity effect of a target + identity decomposition of $\log _{10}$ scores, against the number of cells in the identity's network; filled, malignant; dashed line, least-squares fit over all cohorts. (E) Spearman correlation over the six pairs of cohorts for the target mean, the identity offset and the target-specific effect (12 identities scored in every cohort), and for stem specificity (Fig.~\ref {fig:stem}B); bars, medians.}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:cohorts}{{2}{6}{\textbf {Four AML cohorts: design, reproducibility and network-size offsets} (cohorts of the \citet {Zeng2025bonemarrowmap} atlas; GENIE3 networks, antagonist mode, 55 targets). (A) Identities scored per cohort, normal (N) and malignant (M, each cohort's own published call), coloured by the number of cells the identity's network was built from; grey, not scored. (B) Mean $\log _{10}$ score of each target in one cohort against its mean over the other three; dashed line, identity. (C) Share of the variance of $\log _{10}$ scores explained by the target, by the identity, and left as the target $\times $ identity residual. (D) Identity-wide offset, the identity effect of a target + identity decomposition of $\log _{10}$ scores, against the number of cells in the identity's network; filled, malignant; dashed line, least-squares fit over all cohorts. (E) Spearman correlation over the six pairs of cohorts for the target mean, the identity offset and the target-specific effect (12 identities scored in every cohort), and for stem specificity (Fig.~\ref {fig:stem}B); bars, medians}{figure.2}{}}
 \@writefile{toc}{\contentsline {subsection}{Target-level scores replicate across cohorts}{7}{section*.11}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{Identity offsets follow network size}{7}{section*.12}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{Targets that consistently act on stem cells}{7}{section*.13}\protected@file@percent }
@@ -54,21 +53,24 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textbf  {Malignant identities against their normal counterparts.} Each of the 30 matched pairs is a malignant identity (\emph  {-like}) and the normal identity of the same broad cell type in the same cohort; the difference is taken on the target-specific effect, so identity offsets cancel. (A) Malignant minus normal for each target over the 30 pairs (dots, coloured by cohort) and their mean (diamonds; filled, Wilcoxon signed-rank $P<0.05$); x axis cut at the 0.5th and 99.5th percentiles. Targets are ordered by the mean, single genes above joint targets. (B) Mean malignant-minus-normal difference of the blast markers KIT, FLT3 and CD33 minus that of the other targets, per pair, grouped by compartment. (C) Malignant minus normal for selected targets in the same pairs as B; white, a pair without a score.}}{10}{figure.4}\protected@file@percent }
 \newlabel{fig:malignant}{{4}{10}{\textbf {Malignant identities against their normal counterparts.} Each of the 30 matched pairs is a malignant identity (\emph {-like}) and the normal identity of the same broad cell type in the same cohort; the difference is taken on the target-specific effect, so identity offsets cancel. (A) Malignant minus normal for each target over the 30 pairs (dots, coloured by cohort) and their mean (diamonds; filled, Wilcoxon signed-rank $P<0.05$); x axis cut at the 0.5th and 99.5th percentiles. Targets are ordered by the mean, single genes above joint targets. (B) Mean malignant-minus-normal difference of the blast markers KIT, FLT3 and CD33 minus that of the other targets, per pair, grouped by compartment. (C) Malignant minus normal for selected targets in the same pairs as B; white, a pair without a score}{figure.4}{}}
 \citation{vanGalen2019aml}
-\citation{Pollyea2018venetoclax}
 \@writefile{toc}{\contentsline {subsection}{Joint targets are not the sum of their members}{11}{section*.16}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{Single-cohort run on the original labels}{11}{section*.17}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{Cost}{11}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{GENIE3 and scRank networks agree on targets, not on identities}{11}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{Single-cohort run on the original labels}{11}{section*.18}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces \textbf  {Single-cohort run on the original van Galen labels} \citep  {vanGalen2019aml} (GENIE3 networks, antagonist mode, seed 1). (A) $\log _{10}$ perturbation score for all 55 targets, single genes on the left and joint targets on the right, across the 19 identities, with each malignant identity (\emph  {-like}) placed under its normal counterpart. A white dot marks the top identity for each target, and grey a pair without a score (the target has no edge in that identity's network). (B) Difference in $\log _{10}$ score between each malignant identity and its normal counterpart, one point per target scored in both; bars show medians; the blast-marker targets and BCL2 are coloured. (C) Identity main effect from a decomposition of $\log _{10}$ scores into target and identity effects, relative to B cells.}}{12}{figure.5}\protected@file@percent }
 \newlabel{fig:vangalen}{{5}{12}{\textbf {Single-cohort run on the original van Galen labels} \citep {vanGalen2019aml} (GENIE3 networks, antagonist mode, seed 1). (A) $\log _{10}$ perturbation score for all 55 targets, single genes on the left and joint targets on the right, across the 19 identities, with each malignant identity (\emph {-like}) placed under its normal counterpart. A white dot marks the top identity for each target, and grey a pair without a score (the target has no edge in that identity's network). (B) Difference in $\log _{10}$ score between each malignant identity and its normal counterpart, one point per target scored in both; bars show medians; the blast-marker targets and BCL2 are coloured. (C) Identity main effect from a decomposition of $\log _{10}$ scores into target and identity effects, relative to B cells}{figure.5}{}}
 \citation{Jordan2000cd123}
 \citation{Harris2012kdm1a}
 \citation{Pollyea2018venetoclax}
-\@writefile{toc}{\contentsline {section}{Discussion}{13}{section*.19}\protected@file@percent }
-\newlabel{sec:discussion}{{2}{13}{Discussion}{section*.19}{}}
-\@writefile{toc}{\contentsline {section}{Conclusions}{13}{section*.20}\protected@file@percent }
-\newlabel{sec:conclusions}{{2}{13}{Conclusions}{section*.20}{}}
-\@writefile{toc}{\contentsline {section}{Availability and requirements}{13}{section*.21}\protected@file@percent }
-\newlabel{sec:availability}{{2}{13}{Availability and requirements}{section*.21}{}}
+\@writefile{toc}{\contentsline {subsection}{Cost}{13}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Discussion}{13}{section*.20}\protected@file@percent }
+\newlabel{sec:discussion}{{2}{13}{Discussion}{section*.20}{}}
+\@writefile{toc}{\contentsline {section}{Conclusions}{14}{section*.21}\protected@file@percent }
+\newlabel{sec:conclusions}{{2}{14}{Conclusions}{section*.21}{}}
+\@writefile{toc}{\contentsline {section}{Availability and requirements}{14}{section*.22}\protected@file@percent }
+\newlabel{sec:availability}{{2}{14}{Availability and requirements}{section*.22}{}}
+\@writefile{toc}{\contentsline {section}{Abbreviations}{14}{section*.23}\protected@file@percent }
+\newlabel{sec:abbreviations}{{2}{14}{Abbreviations}{section*.23}{}}
+\@writefile{toc}{\contentsline {subparagraph}{Supplementary information}{14}{section*.24}\protected@file@percent }
 \citation{Zeng2025bonemarrowmap}
 \citation{BeneytoCalabuig2023aml}
 \citation{Lasry2023aml}
@@ -76,20 +78,17 @@
 \citation{vanGalen2019aml}
 \bibdata{references/references}
 \bibcite{Dixit2016perturbseq}{{1}{2016}{{Dixit et~al.}}{{}}}
-\@writefile{toc}{\contentsline {section}{Abbreviations}{14}{section*.22}\protected@file@percent }
-\newlabel{sec:abbreviations}{{2}{14}{Abbreviations}{section*.22}{}}
-\@writefile{toc}{\contentsline {subparagraph}{Supplementary information}{14}{section*.23}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Ethics approval and consent to participate}{14}{section*.25}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Consent for publication}{14}{section*.26}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Availability of data and materials}{14}{section*.27}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Competing interests}{14}{section*.28}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Funding}{14}{section*.29}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Authors' contributions}{14}{section*.30}\protected@file@percent }
-\@writefile{toc}{\contentsline {subparagraph}{Acknowledgements}{14}{section*.31}\protected@file@percent }
 \bibcite{Kamimoto2023celloracle}{{2}{2023}{{Kamimoto et~al.}}{{}}}
 \bibcite{Li2024scrank}{{3}{2024}{{Li et~al.}}{{}}}
 \bibcite{Osorio2022sctenifoldknk}{{4}{2022}{{Osorio et~al.}}{{}}}
 \bibcite{DiTommaso2017nextflow}{{5}{2017}{{Di~Tommaso et~al.}}{{}}}
+\@writefile{toc}{\contentsline {subparagraph}{Ethics approval and consent to participate}{15}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Consent for publication}{15}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Availability of data and materials}{15}{section*.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Competing interests}{15}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Funding}{15}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Authors' contributions}{15}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subparagraph}{Acknowledgements}{15}{section*.32}\protected@file@percent }
 \bibcite{Ewels2020nfcore}{{6}{2020}{{Ewels et~al.}}{{}}}
 \bibcite{Hao2023seurat}{{7}{2023}{{Hao et~al.}}{{}}}
 \bibcite{HuynhThu2010genie3}{{8}{2010}{{Huynh-Thu et~al.}}{{}}}

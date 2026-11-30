@@ -119,7 +119,7 @@ When \param{sctknk} is set, a scTenifoldKnk track \citep{Osorio2022sctenifoldknk
 
 \subsection{Report}
 
-The \texttt{REPORT} step renders a single self-contained Quarto HTML file (\todo{Additional file 1: report screenshots}). The report contains:
+The \texttt{REPORT} step renders a single self-contained Quarto HTML file (Additional file~1). The report contains:
 (i) an overview recording the network method, the targets removed by quality control, the number of cells and genes available to each identity's network, and a UMAP of the retained cells;
 (ii) a heatmap of target expression per identity, so that a low score can be checked against a target that is barely expressed;
 (iii) a searchable table and a heatmap of perturbation scores;
@@ -192,6 +192,10 @@ Across the 30 matched pairs of a malignant identity and the normal identity of t
 
 The 21 joint targets did not reproduce either member's profile across identities. Their scores correlated weakly with the stronger member (median Spearman $\rho$ 0.22 over the 84 joint target $\times$ cohort combinations) and less with the weaker one (0.09), and they scored 2.5-fold the higher of the two members. A joint target is perturbed as one knockout of both genes' edges, and what the network then loses is not what it loses for either gene alone, so joint targets should be read as perturbations in their own right. Some of them were among the most consistent results: CDK8;BCL2 acted on stem identities in all four cohorts, and DNMT1;HAVCR2 spared them most.
 
+\subsection{GENIE3 and scRank networks agree on targets, not on identities}
+
+We repeated the four-cohort benchmark with scRank's own network builder in place of GENIE3 (same identities and targets; at most 2,000 cells per identity instead of 3,000; Additional file~2). The two methods ranked targets alike: the mean $\log_{10}$ score of a target correlated between them in every cohort (Spearman 0.60--0.86, median 0.81). Below that level they diverged. Over all identity $\times$ target pairs the correlation was 0.13--0.34, identity offsets were anti-correlated (median $-0.38$), and the target-specific effect barely agreed (median 0.13). scRank's offsets were much wider (2.1--7.8 $\log_{10}$, against 0.5--0.7 for GENIE3) because 20 of its 86 identity networks, mostly small ones (median 330 cells, against 1,408), scored about $10^{5}$-fold lower across all targets. Stem specificity agreed moderately ($\rho=0.42$, same sign for 35 of 55 targets): IL3RA, PSMB5 and CDK8 were stem-directed with both methods, whereas KIT and KDM1A were weaker with scRank and BCL2 changed sign. FLT3 and CD33 were higher in malignant than in normal identities with both methods, KIT only with GENIE3. Conclusions at the level of single identities therefore depend on the network method, and we report the GENIE3 results above.
+
 \begin{figure}[p]%
 \centering
 \includegraphics[width=\textwidth,height=0.75\textheight,keepaspectratio]{fig2_vangalen_genie3.pdf}
@@ -218,7 +222,7 @@ The four-cohort benchmark also shows how these scores should be read. Target-lev
 
 Read this way, the scores agreed with what is known of AML stem cells. IL3RA \citep{Jordan2000cd123} and KDM1A \citep{Harris2012kdm1a}, two leukaemic stem cell dependencies, acted on malignant stem identities, and mitotic kinases spared stem cells, as expected of a largely quiescent compartment. Targets that acted mainly on normal HSC/MPP, such as PSMB5, CDK8 and HMGCR, are candidates for haematopoietic toxicity. BCL2 shows the limit of a network score: venetoclax eliminates leukaemic stem cells by disrupting their energy metabolism \citep{Pollyea2018venetoclax}, yet BCL2 was not stem-specific here, because the score measures how much a network relies on the gene, not how a drug acts.
 
-The benchmark has limits. \todo{Restate this limitation: each cohort's malignant/normal call comes from that study's own original classification, which may differ in criteria between cohorts.} Only GENIE3 networks and one seed were run across cohorts. Targets whose drugs act on a mutant protein, such as IDH1 and IDH2, cannot be read from expression. The knockout track was not evaluated here; it ships with a random-knockout null model for the same reason the offsets above exist.
+The benchmark has limits. \todo{Restate this limitation: each cohort's malignant/normal call comes from that study's own original classification, which may differ in criteria between cohorts.} Only one seed was run per cohort, and GENIE3 and scRank networks agreed on target-level scores but not on identity-level effects (Additional file~2), so the latter should be read as specific to the network method. Targets whose drugs act on a mutant protein, such as IDH1 and IDH2, cannot be read from expression. The knockout track was not evaluated here; it ships with a random-knockout null model for the same reason the offsets above exist.
 
 %% =====================================================================
 \section{Conclusions}\label{sec:conclusions}
@@ -252,7 +256,7 @@ AML, acute myeloid leukaemia; AUC, area under the receiver operating characteris
 \backmatter
 
 \bmhead{Supplementary information}
-\todo{Additional file 1: screenshots of the NetPerturb HTML report. Additional file 2: per-target effects of the four-cohort benchmark, stem specificity and malignant-minus-normal statistics (\texttt{target\_effects.tsv}). Additional file 3: the HTML reports of the four cohort runs. Additional file 4: archive of the NetPerturb source code at the submitted release.}
+Additional file 1: screenshots of the NetPerturb HTML report, one page per section (\texttt{additional\_file1\_report.pdf}). Additional file 2: GENIE3 against scRank networks on the four cohorts (\texttt{figS\_zeng\_method.pdf}). Additional file 3: per-target effects of the four-cohort benchmark, stem specificity and malignant-minus-normal statistics, for GENIE3 and scRank networks (\texttt{target\_effects.tsv}). Additional file 4: the HTML reports of the four cohort runs \todo{bundle}. Additional file 5: archive of the NetPerturb source code at the submitted release \todo{Zenodo DOI}.
 
 \section*{Declarations}
 
