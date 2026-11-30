@@ -1,232 +1,181 @@
 #!/usr/bin/env Rscript
-# Supplementary figures -- hdWGCNA rank-score runs on four AML/bone-marrow
-# cohorts re-annotated by Zeng et al. 2025 (Blood Cancer Discov 6(4):307).
-#   figS_zeng_method      van Galen (Zeng object, hdWGCNA) against the
-#                         van Galen 2021 GENIE3 and hdWGCNA runs
-#     A  log10 score scatter, shared targets x identities
-#     B  per-target Spearman rho across identities
-#     C  malignant (-like) minus normal, per target, both comparisons
-#   figS_zeng_datasets    consistency across beneyto / lasry / naldini / vangalen
-#     A  pairwise Spearman at four levels (target mean, identity effect,
-#        all pairs, target x identity residual)
-#     B  identity main effect per dataset
-#     C  no-score rate per identity x dataset
-#     D  top identity per target, targets agreeing in >= 3 datasets
-#     E  top-identity agreement against a label-permutation null
-#     F  BCL2: within-identity rank among all targets, per dataset
-# BCL2 (venetoclax) is highlighted throughout.
+# Supplementary figure -- GENIE3 against scRank networks on the four AML
+# cohorts of the Zeng et al. 2025 atlas (same identities, 55 targets,
+# antagonist mode).
+#   figS_zeng_method
+#     A log10 score of every identity x target pair, scRank against GENIE3
+#     B Spearman between the two methods, per cohort, at four levels
+#       (all pairs, target mean, identity offset, target-specific effect)
+#     C identity offset, scRank against GENIE3, coloured by cells used
+#     D stem specificity, scRank against GENIE3 (mean over cohorts)
+#     E malignant minus matched normal, per target, scRank against GENIE3
+# The decomposition is the one of fig2_zeng.R: log10 score ~ target +
+# identity, fitted per cohort and method; the target-specific effect is its
+# residual.
 #
-# Inputs  : ../data/Zeng2025/<ds>/<ds>.txt, ../data/vangalen2021/<method>/perbscore_all_targets.txt
-# Outputs : ../Fig/figS_zeng_{method,datasets}.{pdf,png}, zeng_stats.txt
+# Inputs  : ../data/Zeng2025/<method>/<ds>/perbscore_all_targets.txt
+#           zeng2025/<method>/<ds>/cell_counts.tsv
+#           zeng2025/<method>/target_effects.tsv  (written by fig2_zeng.R)
+# Outputs : ../Fig/figS_zeng_method.{pdf,png}, zeng_method_stats.txt,
+#           zeng2025/method_comparison.tsv
 #
-# Run from publication/analysis:  Rscript figS_zeng.R
+# Run from publication/analysis, after fig2_zeng.R genie3 and scrank:
+#   Rscript figS_zeng.R
 
 suppressMessages({ library(data.table); library(ggplot2); library(patchwork) })
 set.seed(1)
-out <- file("zeng_stats.txt", "w")
+out <- file("zeng_method_stats.txt", "w")
 say <- function(...) { cat(..., "\n", sep = ""); cat(..., "\n", sep = "", file = out) }
 
-# ---- palette (dataviz reference palette, as fig2_vangalen.R) -------------
-col_a <- "#2a78d6"; col_b <- "#eb6834"; ink2 <- "#52514e"; grid <- "#e6e5e1"
+# ---- palette (dataviz reference palette, as the other figures) ----------
+ink <- "#1f1e1c"; ink2 <- "#52514e"; grid <- "#e6e5e1"; muted <- "#b9b8b3"
 seq_ramp <- c("#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b")
-div_ramp <- c("#b5411b", "#eb6834", "#f6c3a8", "#f7f6f2", "#a9cdf5", "#2a78d6", "#0d366b")
-id_cols <- c(HSC_MPP = "#0d366b", GMP = "#2a78d6", ProMono = "#86b6ef", Monocyte = "#eb6834",
-             cDC = "#b5411b", Early_Erythroid = "#3f9b5a", Late_Erythroid = "#a3d4a8")
+dsn <- c("beneyto", "lasry", "naldini", "vangalen")
+ds_lab <- c(beneyto = "Beneyto", lasry = "Lasry", naldini = "Naldini", vangalen = "van Galen")
+ds_col <- c(beneyto = "#2a78d6", lasry = "#eb6834", naldini = "#1baf7a", vangalen = "#eda100")
+methods <- c("genie3", "scrank")
 theme_np <- theme_minimal(base_size = 7.5) +
   theme(panel.grid.minor = element_blank(), panel.grid.major = element_line(colour = grid, linewidth = .3),
         axis.text = element_text(colour = ink2), plot.title = element_text(face = "bold", size = 8),
+        plot.subtitle = element_text(size = 6, colour = ink2),
         plot.title.position = "plot", legend.key.size = unit(8, "pt"))
+rho <- function(a, b) cor(a, b, method = "spearman", use = "pairwise.complete.obs")
 no_score <- function(x) x == 0 | x < 1e-6 * median(x[x > 0])
-hl <- "BCL2"; col_hl <- "#d6336c"
-rho <- function(a, b) cor(a, b, method = "spearman", use = "complete.obs")
-read_scores <- function(f) { x <- fread(f); x[, `:=`(lg = log10(perb_score), floor = no_score(perb_score))][] }
+has_repel <- requireNamespace("ggrepel", quietly = TRUE)
+label_layer <- function(dat, x, y) {
+  if (has_repel)
+    ggrepel::geom_text_repel(data = dat, aes(.data[[x]], .data[[y]], label = target), size = 2.1, colour = ink,
+                             segment.size = .2, segment.colour = muted, min.segment.length = 0, max.overlaps = 30, seed = 1)
+  else geom_text(data = dat, aes(.data[[x]], .data[[y]], label = target), size = 2.1, vjust = -.7, colour = ink)
+}
 
-############################################################################
-# 1. Method comparison on van Galen
-############################################################################
-runs <- list(genie3  = read_scores("../data/vangalen2021/genie3/perbscore_all_targets.txt"),
-             hdw_old = read_scores("../data/vangalen2021/hdwgcna/perbscore_all_targets.txt"),
-             zeng    = read_scores("../data/Zeng2025/vangalen/vangalen.txt"))
-ref_lab <- c(genie3 = "GENIE3 (van Galen 2021 run)", hdw_old = "hdWGCNA (van Galen 2021 run)")
-pairs <- data.table(normal = c("HSC", "Prog", "GMP", "ProMono", "Mono", "cDC"),
-                    like   = c("HSC-like", "Prog-like", "GMP-like", "ProMono-like", "Mono-like", "cDC-like"))
+# ---- scores and decomposition, per method and cohort ---------------------
+load_method <- function(m) {
+  d <- rbindlist(lapply(dsn, function(k) fread(file.path("../data/Zeng2025", m, k, "perbscore_all_targets.txt"))[, ds := k]))
+  d[, `:=`(lg = log10(perb_score), floor = no_score(perb_score)), by = ds]
+  cc <- rbindlist(lapply(dsn, function(k) fread(file.path("zeng2025", m, k, "cell_counts.tsv"))[, ds := k]))[, cell_type := gsub(" ", "_", Identity)]
+  d <- merge(d, cc[, .(ds, cell_type, cells = `Cells used`)], by = c("ds", "cell_type"))
+  dd <- d[floor == FALSE]
+  dd[, res := resid(lm(lg ~ target + cell_type)), by = ds]
+  ide <- dd[, { fit <- lm(lg ~ 0 + cell_type + target); co <- coef(fit)[grep("^cell_type", names(coef(fit)))]
+                .(cell_type = sub("cell_type", "", names(co)), eff = co - mean(co)) }, by = ds]
+  tm <- dd[, .(tmean = mean(lg)), by = .(ds, target)]
+  list(d = d[, .(ds, cell_type, target, lg, floor, cells)], res = dd[, .(ds, cell_type, target, res)], ide = ide, tm = tm,
+       te = fread(file.path("zeng2025", m, "target_effects.tsv")))
+}
+M <- setNames(lapply(methods, load_method), methods)
 
-mm <- rbindlist(lapply(names(ref_lab), function(r) {
-  m <- merge(runs[[r]], runs$zeng, by = c("cell_type", "target"), suffixes = c(".ref", ".z"))
-  m[, ref := ref_lab[r]]
+pairs <- merge(M$genie3$d, M$scrank$d, by = c("ds", "cell_type", "target"), suffixes = c("_g", "_s"))
+say("################ GENIE3 vs scRank, Zeng 2025 atlas, four cohorts")
+say("identity x target pairs in both runs: ", nrow(pairs), "; identities: ", uniqueN(pairs[, paste(ds, cell_type)]),
+    " (GENIE3 ", uniqueN(M$genie3$d[, paste(ds, cell_type)]), ", scRank ", uniqueN(M$scrank$d[, paste(ds, cell_type)]), ")")
+say("no score: GENIE3 ", sum(pairs$floor_g), ", scRank ", sum(pairs$floor_s), ", both ", sum(pairs$floor_g & pairs$floor_s))
+# the runs differ in settings: scRank caps each identity at fewer cells and offers fewer genes
+dc <- unique(pairs[, .(ds, cell_type, cells_g, cells_s)])
+say("cells used differ for ", dc[cells_g != cells_s, .N], " identities (max per identity: GENIE3 ", max(dc$cells_g), ", scRank ", max(dc$cells_s), ")")
+low <- M$scrank$d[floor == FALSE, .(med = median(lg), cells = cells[1]), by = .(ds, cell_type)][, low := med < -8]
+say("scRank identities in the low-score regime (median log10 score < -8): ", low[low == TRUE, .N], "/", nrow(low),
+    " (median cells ", low[low == TRUE, median(cells)], " vs ", low[low == FALSE, median(cells)], "): ",
+    paste(low[low == TRUE][order(ds), paste(ds_lab[ds], cell_type)], collapse = ", "))
+sp <- pairs[!floor_g & !floor_s]
+
+lev <- c("All pairs", "Target mean", "Identity offset", "Target-specific")
+agree <- rbindlist(lapply(dsn, function(k) {
+  a <- sp[ds == k]
+  tm <- merge(M$genie3$tm[ds == k], M$scrank$tm[ds == k], by = "target")
+  ie <- merge(M$genie3$ide[ds == k], M$scrank$ide[ds == k], by = "cell_type")
+  rs <- merge(M$genie3$res[ds == k], M$scrank$res[ds == k], by = c("cell_type", "target"))
+  data.table(ds = k, level = factor(lev, lev),
+             r = c(rho(a$lg_g, a$lg_s), rho(tm$tmean.x, tm$tmean.y), rho(ie$eff.x, ie$eff.y), rho(rs$res.x, rs$res.y)))
 }))
-mm[, both := !floor.ref & !floor.z]
-say("################ van Galen: Zeng object (hdWGCNA) vs earlier runs")
-for (r in ref_lab) say(r, ": ", uniqueN(mm[ref == r, target]), " targets x ", uniqueN(mm[ref == r, cell_type]), " identities; both scored ",
-                       mm[ref == r, sum(both)], "; Spearman ", sprintf("%.2f", mm[ref == r & both, rho(lg.ref, lg.z)]))
+for (l in lev) say(sprintf("Spearman GENIE3 vs scRank, %s: %s (median %.2f)", l,
+                           paste(agree[level == l, sprintf("%s %.2f", ds_lab[ds], r)], collapse = ", "), agree[level == l, median(r)]))
 
-sc_lab <- mm[both == TRUE, .(lab = sprintf("rho = %.2f\nn = %d", rho(lg.ref, lg.z), .N)), by = ref]
-pA <- ggplot(mm[both == TRUE], aes(lg.ref, lg.z)) +
-  geom_point(size = .8, alpha = .6, colour = col_a, stroke = 0) +
-  geom_point(data = mm[both == TRUE & target == hl], size = 1.6, colour = col_hl) +
-  ggrepel::geom_text_repel(data = mm[both == TRUE & target == hl], aes(label = cell_type), size = 1.8, colour = col_hl,
-                           min.segment.length = 0, segment.size = .2, max.overlaps = Inf, seed = 1) +
-  geom_text(data = sc_lab, aes(x = -Inf, y = Inf, label = lab), hjust = -.1, vjust = 1.2, size = 2.3, colour = ink2) +
-  facet_wrap(~ref, scales = "free_x") +
-  labs(x = expression(log[10]~score~"(earlier run)"), y = expression(log[10]~score~"(Zeng, hdWGCNA)"),
-       title = "A  Same identity x target pairs, van Galen (BCL2 in pink)") + theme_np
+ie <- merge(M$genie3$ide, M$scrank$ide, by = c("ds", "cell_type"), suffixes = c("_g", "_s"))
+ie <- merge(ie, unique(pairs[, .(ds, cell_type, cells = cells_g, cells_s)]), by = c("ds", "cell_type"))
+ie[, malig := grepl("-like$", cell_type)]
+say("identity offset vs cells used, Spearman (pooled): GENIE3 ", sprintf("%.2f", ie[, rho(eff_g, cells)]),
+    ", scRank ", sprintf("%.2f", ie[, rho(eff_s, cells_s)]))
+say("identity offset span (log10), per cohort: GENIE3 ", paste(ie[, sprintf("%.2f", diff(range(eff_g))), by = ds]$V1, collapse = "/"),
+    "; scRank ", paste(ie[, sprintf("%.2f", diff(range(eff_s))), by = ds]$V1, collapse = "/"))
 
-pt <- mm[both == TRUE, if (.N >= 5) .(rho = rho(lg.ref, lg.z), n = .N), by = .(ref, target)]
-ord <- pt[ref == ref_lab["genie3"]][order(rho), target]
-pt[, target := factor(target, levels = unique(c(ord, setdiff(target, ord))))]
-say("per-target rho across identities, median: ", paste(pt[, sprintf("%s %.2f", ref, median(rho)), by = ref]$V1, collapse = "; "))
-pB <- ggplot(pt, aes(rho, target, colour = ref)) +
-  geom_vline(xintercept = 0, colour = ink2, linewidth = .3) +
-  geom_point(size = 1.4) +
-  scale_colour_manual(values = setNames(c(col_b, col_a), ref_lab), name = NULL) +
-  labs(x = "Spearman rho across identities", y = NULL, title = "B  Per-target identity profile") +
-  theme_np + theme(legend.position = "bottom", legend.direction = "vertical",
-                   axis.text.y = element_text(colour = ifelse(levels(pt$target) == hl, col_hl, ink2),
-                                              face = ifelse(levels(pt$target) == hl, "bold", "plain")))
+te <- merge(M$genie3$te[, .(target, stem_g = stem, class_g = stem_class, mal_g = mal, pmal_g = p_mal)],
+            M$scrank$te[, .(target, stem_s = stem, class_s = stem_class, mal_s = mal, pmal_s = p_mal)], by = "target")
+te[is.na(class_g), class_g := ""][is.na(class_s), class_s := ""]
+te[, joint := grepl(";", target)]
+sgn <- function(a, b) sum(sign(a) == sign(b), na.rm = TRUE)
+say("\nstem specificity, Spearman over targets: ", sprintf("%.2f", te[, rho(stem_g, stem_s)]),
+    "; same sign: ", te[, sgn(stem_g, stem_s)], "/", nrow(te))
+say("stem class (same sign in all cohorts, P<0.05) -- GENIE3: ", paste(te[class_g != "", sprintf("%s %s", target, class_g)], collapse = ", "))
+say("stem class -- scRank: ", paste(te[class_s != "", sprintf("%s %s", target, class_s)], collapse = ", "))
+say("same class in both: ", paste(te[class_g != "" & class_g == class_s, target], collapse = ", "))
+say("malignant minus normal, Spearman over targets: ", sprintf("%.2f", te[, rho(mal_g, mal_s)]),
+    "; same sign: ", te[, sgn(mal_g, mal_s)], "/", nrow(te))
+bm <- c("KIT", "FLT3", "CD33")
+say("blast markers malignant minus normal (GENIE3 / scRank): ",
+    paste(te[target %in% bm, sprintf("%s %+.2f / %+.2f", target, mal_g, mal_s)], collapse = ", "))
+key <- c("IL3RA", "KDM1A", "KIT", "PSMB5", "CDK8", "HMGCR", "AURKA", "AURKB", "PLK1", "BCL2")
+say("key targets, stem specificity (GENIE3 / scRank): ",
+    paste(te[target %in% key][order(-stem_g), sprintf("%s %+.2f / %+.2f", target, stem_g, stem_s)], collapse = ", "))
 
-delta <- function(x) rbindlist(lapply(seq_len(nrow(pairs)), function(i) {
-  w <- dcast(x[cell_type %in% unlist(pairs[i]) & floor == FALSE], target ~ cell_type, value.var = "lg")
-  if (all(unlist(pairs[i]) %in% names(w))) w[, .(pair = pairs$like[i], target, d = get(pairs$like[i]) - get(pairs$normal[i]))][!is.na(d)]
-}))
-dl <- rbindlist(lapply(names(ref_lab), function(r) {
-  m <- merge(delta(runs[[r]]), delta(runs$zeng[target %in% runs[[r]]$target]), by = c("pair", "target"), suffixes = c(".ref", ".z"))
-  m[, ref := ref_lab[r]]
-}))
-dl_lab <- dl[, .(lab = sprintf("rho = %.2f\nsign agrees %d/%d", rho(d.ref, d.z), sum(sign(d.ref) == sign(d.z)), .N)), by = ref]
-say("malignant - normal delta, Zeng vs earlier: ", paste(dl_lab[, paste(ref, gsub("\n", ", ", lab))], collapse = "; "))
-lim <- max(abs(c(dl$d.ref, dl$d.z)))
-pC <- ggplot(dl, aes(d.ref, d.z)) +
-  geom_hline(yintercept = 0, colour = grid) + geom_vline(xintercept = 0, colour = grid) +
-  geom_abline(linetype = 2, colour = ink2, linewidth = .3) +
-  geom_point(aes(colour = pair), size = 1) +
-  geom_point(data = dl[target == hl], aes(colour = pair), size = 2.2, shape = 21, stroke = .7, fill = NA, colour = col_hl) +
-  ggrepel::geom_text_repel(data = dl[target == hl], aes(label = pair), size = 1.8, colour = col_hl,
-                           min.segment.length = 0, segment.size = .2, max.overlaps = Inf, box.padding = .4, seed = 1) +
-  geom_text(data = dl_lab, aes(x = -Inf, y = Inf, label = lab), hjust = -.1, vjust = 1.2, size = 2.3, colour = ink2) +
-  facet_wrap(~ref) + coord_equal(xlim = c(-lim, lim), ylim = c(-lim, lim)) +
-  scale_colour_manual(values = c("#0d366b", "#2a78d6", "#86b6ef", "#eb6834", "#b5411b", "#3f9b5a"), name = NULL) +
-  labs(x = expression(Delta~log[10]~"(earlier run)"), y = expression(Delta~log[10]~"(Zeng)"),
-       title = "C  Malignant (-like) minus normal identity, per target (BCL2 ringed)") + theme_np
+# ---- panels ---------------------------------------------------------------
+pA <- ggplot(sp, aes(lg_g, lg_s, colour = ds)) +
+  geom_point(size = .35, alpha = .35, stroke = 0) +
+  scale_colour_manual(values = ds_col, labels = ds_lab, name = NULL) +
+  guides(colour = guide_legend(override.aes = list(size = 1.6, alpha = 1))) +
+  labs(x = expression(log[10]~score~"(GENIE3)"), y = expression(log[10]~score~"(scRank)"),
+       title = "A  Every identity x target pair",
+       subtitle = sprintf("Spearman %.2f-%.2f per cohort", min(agree[level == "All pairs", r]), max(agree[level == "All pairs", r]))) +
+  theme_np + theme(legend.position = "inside", legend.position.inside = c(0.02, 0.02), legend.justification = c(0, 0),
+                   legend.background = element_rect(fill = "white", colour = NA))
 
-fig1 <- (pA / pC) | pB
-fig1 <- fig1 + plot_layout(widths = c(2.3, 1))
-ggsave("../Fig/figS_zeng_method.pdf", fig1, width = 7.4, height = 6.4, device = cairo_pdf)
-ggsave("../Fig/figS_zeng_method.png", fig1, width = 7.4, height = 6.4, dpi = 300, bg = "white")
+pB <- ggplot(agree, aes(level, r)) +
+  geom_hline(yintercept = 0, colour = muted, linewidth = .3) +
+  stat_summary(fun = median, fun.min = median, fun.max = median, geom = "crossbar", width = .55, linewidth = .3, colour = ink2) +
+  geom_point(aes(colour = ds), size = 1.6, position = position_jitter(width = .12, height = 0, seed = 1)) +
+  scale_colour_manual(values = ds_col, labels = ds_lab, guide = "none") +
+  scale_y_continuous(limits = c(min(0, agree$r), 1)) +
+  labs(x = NULL, y = "Spearman, GENIE3 vs scRank", title = "B  Agreement by level") +
+  theme_np + theme(axis.text.x = element_text(angle = 25, hjust = 1))
 
-############################################################################
-# 2. Consistency across the four Zeng datasets
-############################################################################
-dsn <- c("beneyto", "lasry", "naldini", "vangalen")
-# van Galen keeps its own labels in the Zeng object; map the normal ones onto
-# the Zeng annotation. Prog has no single counterpart and is left out.
-map_vg <- c(HSC = "HSC_MPP", GMP = "GMP", ProMono = "ProMono", Mono = "Monocyte", cDC = "cDC",
-            pDC = "pDC", earlyEry = "Early_Erythroid", lateEry = "Late_Erythroid")
-d <- rbindlist(lapply(dsn, function(k) {
-  x <- read_scores(sprintf("../data/Zeng2025/%s/%s.txt", k, k))[, ds := k]
-  if (k == "vangalen") x <- x[cell_type %in% names(map_vg)][, cell_type := map_vg[cell_type]]
-  x
-}))
-cts <- Reduce(intersect, split(d$cell_type, d$ds)); tgs <- Reduce(intersect, split(d$target, d$ds))
-dall <- d[target %in% tgs]   # every identity, shared targets (panel F)
-d <- d[cell_type %in% cts & target %in% tgs]
-id_order <- c("HSC_MPP", "GMP", "ProMono", "Monocyte", "cDC", "Early_Erythroid", "Late_Erythroid")
-say("\n################ Zeng 2025 cross-dataset (hdWGCNA)")
-say("shared identities ", length(cts), ", shared targets ", length(tgs), "; no-score rate ",
-    paste(d[, sprintf("%s %.2f", ds, mean(floor)), by = ds]$V1, collapse = ", "))
+pC <- ggplot(ie, aes(eff_g, eff_s)) +
+  geom_abline(linetype = "dashed", colour = muted, linewidth = .3) +
+  geom_point(aes(fill = log10(cells), shape = malig), size = 1.8, stroke = .25, colour = "white") +
+  scale_fill_gradientn(colours = seq_ramp, name = expression(log[10]~cells)) +
+  scale_shape_manual(values = c(`FALSE` = 21, `TRUE` = 24), labels = c("normal", "malignant"), name = NULL) +
+  guides(shape = guide_legend(override.aes = list(fill = "#3987e5", colour = "#3987e5")), fill = guide_colourbar(order = 1)) +
+  labs(x = "identity offset (GENIE3)", y = "identity offset (scRank)", title = "C  Identity offsets",
+       subtitle = sprintf("vs cells used: GENIE3 %.2f, scRank %.2f", ie[, rho(eff_g, cells)], ie[, rho(eff_s, cells_s)])) +
+  theme_np
 
-dd <- d[floor == FALSE]
-dd[, res := resid(lm(lg ~ target + cell_type)), by = ds]
-ide <- dd[, { f <- lm(lg ~ 0 + cell_type + target); co <- coef(f)[grep("^cell_type", names(coef(f)))]
-              .(cell_type = sub("cell_type", "", names(co)), eff = co - mean(co)) }, by = ds]
-pw <- function(M, lev) rbindlist(lapply(dsn, function(a) lapply(dsn, function(b)
-  data.table(a = a, b = b, level = lev, r = rho(M[[a]], M[[b]])))) |> unlist(recursive = FALSE))
-levs <- c("Target mean", "Identity effect", "All scored pairs", "Target x identity residual")
-cm <- rbind(pw(dcast(dd[, .(m = mean(lg)), by = .(ds, target)], target ~ ds, value.var = "m"), levs[1]),
-            pw(dcast(ide, cell_type ~ ds, value.var = "eff"), levs[2]),
-            pw(dcast(dd, cell_type + target ~ ds, value.var = "lg"), levs[3]),
-            pw(dcast(dd, cell_type + target ~ ds, value.var = "res"), levs[4]))
-cm[, `:=`(level = factor(level, levels = levs), a = factor(a, dsn), b = factor(b, rev(dsn)))]
-for (l in levs) say("pairwise rho, ", l, ": ", paste(sprintf("%.2f", cm[level == l & as.integer(a) < (5 - as.integer(b)), r]), collapse = " "))
-cm2 <- cm[as.integer(a) <= 5 - as.integer(b)]
-pD <- ggplot(cm2, aes(a, b, fill = r)) +
-  geom_tile(colour = "white", linewidth = .4) +
-  geom_text(aes(label = sprintf("%.2f", r), colour = abs(r) > .6), size = 2) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "black"), guide = "none") +
-  scale_fill_gradientn(colours = div_ramp, limits = c(-1, 1), name = "Spearman") +
-  facet_wrap(~level, nrow = 1) + labs(x = NULL, y = NULL, title = "A  Agreement between datasets, by level") +
-  theme_np + theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 40, hjust = 1))
+cls_col <- c(both = "#0d366b", one = "#86b6ef", none = muted)
+te[, cls := factor(fifelse(class_g != "" & class_g == class_s, "both", fifelse(class_g != "" | class_s != "", "one", "none")), names(cls_col))]
+pD <- ggplot(te, aes(stem_g, stem_s)) +
+  geom_hline(yintercept = 0, colour = grid, linewidth = .3) + geom_vline(xintercept = 0, colour = grid, linewidth = .3) +
+  geom_abline(linetype = "dashed", colour = muted, linewidth = .3) +
+  geom_point(aes(colour = cls, shape = joint), size = 1.5) +
+  scale_colour_manual(values = cls_col, labels = c(both = "same class in both", one = "classified in one", none = "neither"),
+                      name = NULL, drop = FALSE) +
+  scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), labels = c("single", "joint"), name = NULL) +
+  label_layer(te[target %in% key], "stem_g", "stem_s") +
+  labs(x = "stem specificity (GENIE3)", y = "stem specificity (scRank)", title = "D  Stem specificity",
+       subtitle = sprintf("Spearman %.2f; same sign %d/%d", te[, rho(stem_g, stem_s)], te[, sgn(stem_g, stem_s)], nrow(te))) +
+  theme_np
 
-ide[, cell_type := factor(cell_type, id_order)]
-pE <- ggplot(ide, aes(cell_type, eff, colour = ds, group = ds)) +
-  geom_hline(yintercept = 0, colour = ink2, linewidth = .3) +
-  geom_line(linewidth = .4) + geom_point(size = 1.3) +
-  scale_colour_manual(values = c(beneyto = col_b, lasry = "#3f9b5a", naldini = "#86b6ef", vangalen = "#0d366b"), name = NULL) +
-  labs(x = NULL, y = expression(identity~effect~(log[10])), title = "B  Identity-wide offset") +
-  theme_np + theme(axis.text.x = element_text(angle = 40, hjust = 1), legend.position = "top")
+te[, grp := factor(fifelse(target %in% bm, "blast marker", "other"), c("blast marker", "other"))]
+pE <- ggplot(te, aes(mal_g, mal_s)) +
+  geom_hline(yintercept = 0, colour = grid, linewidth = .3) + geom_vline(xintercept = 0, colour = grid, linewidth = .3) +
+  geom_abline(linetype = "dashed", colour = muted, linewidth = .3) +
+  geom_point(aes(colour = grp, shape = joint), size = 1.5) +
+  scale_colour_manual(values = c(`blast marker` = "#eb6834", other = muted), name = NULL) +
+  scale_shape_manual(values = c(`FALSE` = 16, `TRUE` = 1), guide = "none") +
+  label_layer(te[target %in% c(bm, "IL3RA", "KDM1A", "BCL2")], "mal_g", "mal_s") +
+  labs(x = "malignant - normal (GENIE3)", y = "malignant - normal (scRank)", title = "E  Malignant against normal",
+       subtitle = sprintf("Spearman %.2f; same sign %d/%d", te[, rho(mal_g, mal_s)], te[, sgn(mal_g, mal_s)], nrow(te))) +
+  theme_np
 
-fr <- d[, .(f = mean(floor)), by = .(ds, cell_type)][, cell_type := factor(cell_type, rev(id_order))]
-pF <- ggplot(fr, aes(ds, cell_type, fill = f)) +
-  geom_tile(colour = "white", linewidth = .4) +
-  geom_text(aes(label = sprintf("%.0f%%", 100 * f), colour = f > .5), size = 2) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "black"), guide = "none") +
-  scale_fill_gradientn(colours = seq_ramp, limits = c(0, 1), labels = scales::percent, name = "no score") +
-  labs(x = NULL, y = NULL, title = "C  Pairs without a score") +
-  theme_np + theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 40, hjust = 1))
-
-top <- d[floor == FALSE][order(-perb_score)][, .SD[1], by = .(ds, target)][, .(ds, target, top = cell_type)]
-# Only targets scored in at least one shared identity of every dataset
-TT <- dcast(top, target ~ ds, value.var = "top"); TT <- TT[complete.cases(TT)]
-M <- as.matrix(TT[, ..dsn])
-agree <- apply(M, 1, function(x) max(table(x)))
-stat <- function(M) { a <- apply(M, 1, function(x) max(table(x))); c(ge3 = sum(a >= 3), all4 = sum(a == 4)) }
-obs <- stat(M); null <- t(replicate(2000, stat(apply(M, 2, sample))))
-say("top identity agreement over ", nrow(M), " targets: >=3 datasets ", obs["ge3"], " (null ", round(mean(null[, "ge3"]), 1),
-    ", p ", signif(mean(null[, "ge3"] >= obs["ge3"]), 2), "); all 4 ", obs["all4"], " (null ", round(mean(null[, "all4"]), 1),
-    ", p ", signif(mean(null[, "all4"] >= obs["all4"]), 2), ")")
-TT[, `:=`(agree = agree, mode = apply(M, 1, function(x) names(which.max(table(x)))))]
-say("same top in all 4: ", paste(TT[agree == 4, paste0(target, " (", mode, ")")], collapse = ", "))
-tl <- melt(TT[agree >= 3], id.vars = c("target", "agree", "mode"), variable.name = "ds", value.name = "top")
-tl[, target := factor(target, levels = TT[agree >= 3][order(factor(mode, id_order), -agree, target), rev(target)])]
-tl[, top := factor(top, id_order)]
-pG <- ggplot(tl, aes(ds, target, fill = top)) +
-  geom_tile(colour = "white", linewidth = .4) +
-  geom_text(data = tl[, .(ds = "vangalen", lab = ifelse(agree[1] == 4, "4/4", "")), by = target], aes(ds, target, label = lab),
-            inherit.aes = FALSE, nudge_x = .75, size = 1.9, colour = ink2) +
-  scale_fill_manual(values = id_cols, name = "top identity", drop = FALSE) +
-  scale_x_discrete(expand = expansion(add = c(.5, 1))) +
-  labs(x = NULL, y = NULL, title = sprintf("D  Top identity, %d targets agreeing in >= 3/4", nrow(TT[agree >= 3]))) +
-  theme_np + theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 40, hjust = 1), axis.text.y = element_text(size = 5.5))
-
-nl <- data.table(ge3 = null[, "ge3"])
-pH <- ggplot(nl, aes(ge3)) +
-  geom_histogram(binwidth = 1, fill = "#cde2fb", colour = "white") +
-  geom_vline(xintercept = obs["ge3"], colour = col_b, linewidth = .7) +
-  annotate("text", x = obs["ge3"], y = Inf, label = sprintf("observed %d", obs["ge3"]), hjust = 1.05, vjust = 1.5, size = 2.3, colour = col_b) +
-  labs(x = "targets with the same top identity in >= 3/4 datasets", y = "permutations",
-       title = "E  Against shuffled top identities") + theme_np
-
-# BCL2 across datasets. Raw scores are not comparable between runs, so show
-# its rank among the shared targets within each identity (1 = top target);
-# no-score pairs rank last and are drawn grey.
-br <- dall[, .(target, floor, pct = frank(-perb_score, ties.method = "min") / .N, rk = frank(-perb_score, ties.method = "min"), n = .N), by = .(ds, cell_type)][target == hl]
-br[, top := rk == min(rk[!floor]) & !floor, by = ds]
-say("\n################ BCL2")
-for (k in dsn) say(k, ": ", paste(br[ds == k][order(rk), sprintf("%s %s", cell_type, ifelse(floor, "no-score", sprintf("%d/%d", rk, n)))], collapse = ", "))
-bt <- top[target == hl]; say("BCL2 top identity among the shared 7: ", paste(bt$ds, bt$top, sep = " ", collapse = ", "))
-all_ids <- c(id_order[1:4], "LMPP", "MEP_MkP", "EoBasoMast", id_order[5], "pDC", "Early_Lymphoid", "ProB_PreB", id_order[6:7])
-br[, cell_type := factor(cell_type, all_ids)][, ds := factor(ds, rev(dsn))]
-pI <- ggplot(br, aes(cell_type, ds)) +
-  geom_tile(aes(fill = ifelse(floor, NA, pct)), colour = "white", linewidth = .4) +
-  geom_text(aes(label = ifelse(floor, "-", rk), colour = !floor & pct < .25), size = 2) +
-  geom_tile(data = br[top == TRUE], fill = NA, colour = col_hl, linewidth = .7) +
-  scale_colour_manual(values = c(`TRUE` = "white", `FALSE` = "black"), guide = "none") +
-  scale_fill_gradientn(colours = rev(seq_ramp), limits = c(0, 1), labels = scales::percent, na.value = "#f0efec",
-                       name = "rank among\ntargets (top %)") +
-  scale_x_discrete(drop = FALSE) +
-  labs(x = NULL, y = NULL, title = sprintf("F  %s: rank among %d targets within each identity (pink box = best rank per dataset; - = no score)", hl, length(tgs))) +
-  theme_np + theme(panel.grid = element_blank(), axis.text.x = element_text(angle = 40, hjust = 1))
-
-fig2 <- pD / ((pE / pF / pH) | pG) / pI + plot_layout(heights = c(1, 3.2, .75))
-ggsave("../Fig/figS_zeng_datasets.pdf", fig2, width = 7.4, height = 10.6, device = cairo_pdf)
-ggsave("../Fig/figS_zeng_datasets.png", fig2, width = 7.4, height = 10.6, dpi = 300, bg = "white")
+fig <- (pA | pB | pC) / (pD | pE) + plot_layout(heights = c(1, 1.15))
+for (ext in c("pdf", "png")) ggsave(file.path("../Fig", paste0("figS_zeng_method.", ext)), fig, width = 180, height = 150, units = "mm", dpi = 300)
+fwrite(te[, .(target, stem_genie3 = stem_g, stem_scrank = stem_s, class_genie3 = class_g, class_scrank = class_s,
+              mal_genie3 = mal_g, mal_scrank = mal_s)], "zeng2025/method_comparison.tsv", sep = "\t")
 close(out)
