@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.11.30)  30 NOV 2026 18:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.11.30)  3 DEC 2026 15:13
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -640,8 +640,6 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
 LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 72
 .
-LaTeX Font Info:    Calculating math sizes for size <9.03374> on input line 72.
-
 
 
 
@@ -655,15 +653,11 @@ pdfTeX warning: pdflatex (file pdftex.map): cannot open font map file
 ]
 LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 72
 .
-
-
-pdfTeX warning: pdflatex (file ./Fig/fig1_metro.pdf): PDF inclusion: found PDF 
-version <1.7>, but at most version <1.5> allowed
-<Fig/fig1_metro.pdf, id=120, 1219.55624pt x 627.84563pt>
+<Fig/fig1_metro.pdf, id=126, 1218.05063pt x 558.58687pt>
 File: Fig/fig1_metro.pdf Graphic file (type pdf)
 <use Fig/fig1_metro.pdf>
 Package pdftex.def Info: Fig/fig1_metro.pdf  used on input line 89.
-(pdftex.def)             Requested size: 372.0pt x 191.507pt.
+(pdftex.def)             Requested size: 372.0pt x 170.5946pt.
 
 
 
@@ -682,10 +676,13 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [4]
-<Fig/fig2_vangalen_genie3.pdf, id=188, 512.91624pt x 433.62pt>
-File: Fig/fig2_vangalen_genie3.pdf Graphic file (type pdf)
-<use Fig/fig2_vangalen_genie3.pdf>
-Package pdftex.def Info: Fig/fig2_vangalen_genie3.pdf  used on input line 147.
+
+pdfTeX warning: pdflatex (file ./Fig/fig2_vangalen_scrank.pdf): PDF inclusion: 
+found PDF version <1.7>, but at most version <1.5> allowed
+<Fig/fig2_vangalen_scrank.pdf, id=189, 512.91624pt x 433.62pt>
+File: Fig/fig2_vangalen_scrank.pdf Graphic file (type pdf)
+<use Fig/fig2_vangalen_scrank.pdf>
+Package pdftex.def Info: Fig/fig2_vangalen_scrank.pdf  used on input line 149.
 (pdftex.def)             Requested size: 371.99954pt x 314.48885pt.
 
 
@@ -697,42 +694,68 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [6 <./Fig/fig2_vangalen_genie3.pdf>]
-<Fig/fig6_vangalen_knk.pdf, id=248, 512.91624pt x 621.32124pt>
-File: Fig/fig6_vangalen_knk.pdf Graphic file (type pdf)
-<use Fig/fig6_vangalen_knk.pdf>
-Package pdftex.def Info: Fig/fig6_vangalen_knk.pdf  used on input line 169.
-(pdftex.def)             Requested size: 365.01051pt x 442.1556pt.
-
+ [6 <./Fig/fig2_vangalen_scrank.pdf>]
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [7]
 
+pdfTeX warning: pdflatex (file ./Fig/fig6_vangalen_knk.pdf): PDF inclusion: fou
+nd PDF version <1.7>, but at most version <1.5> allowed
+<Fig/fig6_vangalen_knk.pdf, id=249, 512.91624pt x 621.32124pt>
+File: Fig/fig6_vangalen_knk.pdf Graphic file (type pdf)
+<use Fig/fig6_vangalen_knk.pdf>
+Package pdftex.def Info: Fig/fig6_vangalen_knk.pdf  used on input line 179.
+(pdftex.def)             Requested size: 365.01051pt x 442.1556pt.
+
+
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [8 <./Fig/fig6_vangalen_knk.pdf>]
+ [8]
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [9]
+ [9 <./Fig/fig6_vangalen_knk.pdf>]
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10]
 
 Package hyperref Warning: Difference (4) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 221.
+(hyperref)                than one, level fixed on input line 231.
+
+
+Underfull \hbox (badness 1297) in paragraph at lines 231--232
+ []\OT1/cmr/bx/n/10.03749 Supplementary infor-ma-tion.[][] \OT1/cmr/m/n/10 Addi
+-tional file 1: screen-shots of the Net-Per-
+ []
+
+
+Underfull \hbox (badness 1102) in paragraph at lines 231--232
+\OT1/cmr/m/n/10 on the van Galen data, five seeds each with GENIE3 and scRank n
+et-works
+ []
+
+
+Underfull \hbox (badness 2237) in paragraph at lines 231--232
+\OT1/cmr/m/n/10 (\OT1/cmtt/m/n/10.03749 additional[]file3[]seed[]stability.pdf\
+OT1/cmr/m/n/10 ): (A) per-target Spear-man cor-re-la-tion
+ []
 
 
 Package hyperref Warning: Difference (3) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 226.
+(hyperref)                than one, level fixed on input line 236.
 
 
 Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 229.
+(hyperref)                than one, level fixed on input line 239.
 
 
-Underfull \hbox (badness 1107) in paragraph at lines 241--242
+Underfull \hbox (badness 1107) in paragraph at lines 251--252
  []\OT1/cmr/bx/n/10.03749 Authors' con-tri-bu-tions.[][] []\OT1/cmr/m/n/10 [TOD
 O: e.g. D.M.-C.: Con-cep-tu-al-iza-tion, Soft-ware,
  []
@@ -742,67 +765,64 @@ O: e.g. D.M.-C.: Con-cep-tu-al-iza-tion, Soft-ware,
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [10]
+ [11]
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [11])
+ [12])
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [12]
+ [13]
 (./netperturb.aux)
  ***********
 LaTeX2e <2024-06-01> patch level 2
 L3 programming layer <2024-09-10>
  ***********
 Package rerunfilecheck Info: File `netperturb.out' has not changed.
-(rerunfilecheck)             Checksum: 9071F292788964FF0DA7E30DDDF28692;3722.
+(rerunfilecheck)             Checksum: 8B73A133D82E87C4FD3C3D53A6E1FFA3;4241.
  ) 
 Here is how much of TeX's memory you used:
- 12592 strings out of 473579
- 197089 string characters out of 5720185
- 603496 words of memory out of 5000000
- 35222 multiletter control sequences out of 15000+600000
- 588864 words of font info for 154 fonts, out of 8000000 for 9000
+ 12576 strings out of 473579
+ 196781 string characters out of 5720185
+ 603813 words of memory out of 5000000
+ 35205 multiletter control sequences out of 15000+600000
+ 584143 words of font info for 136 fonts, out of 8000000 for 9000
  1151 hyphenation exceptions out of 8191
- 90i,10n,93p,1409b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,10n,93p,1648b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/c
 m/dpi600/cmbx10.pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/pu
 blic/cm/cmmi8.600pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/p
 ublic/cm/cmti8.600pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts
 /pk/ljfour/public/cm/dpi600/cmr6.pk> </opt/npad/shared/libraries/texlive-full/t
-exmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmti10.pk> </opt/npad/shared/librari
+exmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmmi10.pk> </opt/npad/shared/librari
 es/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr7.pk> </opt/npad
-/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmmi
-10.pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/publ
-ic/cm/dpi600/cmsy10.pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfou
-r/public/cm/cmsy8.600pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfo
-ur/public/cm/cmtt8.600pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/f
-onts/pk/ljfour/public/cm/dpi600/cmr8.pk> </home/lgdqamorim/.texlive2024/texmf-v
-ar/fonts/pk/ljfour/public/cm/cmbx8.600pk> </home/lgdqamorim/.texlive2024/texmf-
-var/fonts/pk/ljfour/public/cm/cmtt10.602pk> </home/lgdqamorim/.texlive2024/texm
-f-var/fonts/pk/ljfour/public/cm/cmbx12.602pk> </home/lgdqamorim/.texlive2024/te
-xmf-var/fonts/pk/ljfour/public/cm/cmbx12.703pk> </opt/npad/shared/libraries/tex
-live-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr8.pk> </home/lgdqamori
-m/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx8.602pk> </opt/npad/shar
-ed/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr10.pk>
- </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmmib10.542
-pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbsy10.
-542pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr9.
-602pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx9
-.602pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr1
-0.662pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr
-7.662pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr
-8.632pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/pu
-blic/cm/dpi600/cmr12.pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfo
-ur/public/cm/cmr17.592pk>
-Output written on netperturb.pdf (12 pages, 405307 bytes).
+/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmsy
+10.pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmsy8
+.600pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmtt
+8.600pk> </opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/pu
+blic/cm/dpi600/cmr8.pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfou
+r/public/cm/cmbx8.600pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfo
+ur/public/cm/cmtt10.602pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/lj
+four/public/cm/cmbx12.602pk> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/
+ljfour/public/cm/cmbx12.703pk> </opt/npad/shared/libraries/texlive-full/texmf-d
+ist/fonts/pk/ljfour/public/cm/dpi600/cmr8.pk> </home/lgdqamorim/.texlive2024/te
+xmf-var/fonts/pk/ljfour/public/cm/cmbx8.602pk> </opt/npad/shared/libraries/texl
+ive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr10.pk> </home/lgdqamori
+m/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr9.602pk> </home/lgdqamori
+m/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx9.602pk> </home/lgdqamor
+im/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr10.662pk> </home/lgdqamo
+rim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr7.662pk> </home/lgdqamo
+rim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr8.632pk> </opt/npad/sha
+red/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr12.pk
+> </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr17.592p
+k>
+Output written on netperturb.pdf (13 pages, 402342 bytes).
 PDF statistics:
- 1047 PDF objects out of 1200 (max. 8388607)
+ 1049 PDF objects out of 1200 (max. 8388607)
  403 compressed objects within 5 object streams
- 65 named destinations out of 1000 (max. 500000)
- 200 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 68 named destinations out of 1000 (max. 500000)
+ 216 words of extra memory for PDF output out of 10000 (max. 10000000)
 
