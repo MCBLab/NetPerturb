@@ -6,7 +6,7 @@
 #   B  network-wide effect of a knockout against the edges it removes, both as
 #      percentiles of the identity's random-gene knockouts
 #   C  null-calibrated hits per knockout against the edges it removes
-#   D  target-level knockout effect against the GENIE3 rank score of the same run
+#   D  target-level knockout effect against the scRank rank score of the same data
 #   E  network-wide effect, every identity x target pair
 #
 # Inputs  : ../data/vangalen2021/sctknk_isolated/sctenifoldknk_status.txt
@@ -14,7 +14,7 @@
 #             (per identity x gene: knockouts calling it; rebuilt from the run's
 #              ~1 GB sctenifoldknk_all_targets.txt when that file is given as
 #              the first argument)
-#           ../data/vangalen2021/genie3/perbscore_all_targets.txt
+#           ../data/vangalen2021/{scrank,genie3}/perbscore_all_targets.txt
 #           ../data/vangalen2021/sctknk_isolated/execution_trace.txt
 # Outputs : ../Fig/fig6_vangalen_knk.{pdf,png}, vangalen_knk_stats.txt
 #
@@ -86,12 +86,25 @@ say("most calls: ", paste(ok[order(-hits_null)][1:6, sprintf("%s in %s %d (out_s
 ib <- ok[, .(med = median(hits_null)), by = cell_type][order(-med)]
 say("median null-calibrated calls per identity, highest: ", paste(ib[1:4, sprintf("%s %g", cell_type, med)], collapse = ", "))
 
-g <- fread("../data/vangalen2021/genie3/perbscore_all_targets.txt")[perb_score > 0, .(cell_type, target, lg = log10(perb_score))]
-m <- merge(ok, g, by = c("cell_type", "target"))
-tm <- m[, .(lg = mean(lg), eff = mean(effect_pct), hits = mean(hits_null)), by = .(target, joint)]
-say(sprintf("vs GENIE3 rank score of the same data (%d pairs scored by both): Spearman with effect_pct %.2f per pair, %.2f per target (mean over identities); with null-calibrated calls %.2f per pair, %.2f per target",
-            nrow(m), cor(m$lg, m$effect_pct, method = "spearman"), cor(tm$lg, tm$eff, method = "spearman"),
-            cor(m$lg, m$hits_null, method = "spearman"), cor(tm$lg, tm$hits, method = "spearman")))
+# Rank score of the same identities and targets (scRank, the paper's
+# rank-score run; GENIE3 reported for comparison). scRank scores carry a large
+# identity-wide offset (Fig. 2C), so each identity's offset from a target +
+# identity fit is removed first; a target's rank score is then its mean
+# offset-free log10 score over the identities scored by both tracks.
+no_score <- function(x) x == 0 | x < 1e-6 * median(x[x > 0])
+rank_vs_ko <- function(meth) {
+  g <- fread(sprintf("../data/vangalen2021/%s/perbscore_all_targets.txt", meth))[!no_score(perb_score), .(cell_type, target, lg = log10(perb_score))]
+  cf <- coef(lm(lg ~ target + cell_type, data = g)); ce <- cf[grep("^cell_type", names(cf))]
+  g[, lg := lg - c(setNames(0, sort(unique(cell_type))[1]), setNames(unname(ce), sub("cell_type", "", names(ce))))[cell_type]]
+  m <- merge(ok, g, by = c("cell_type", "target"))
+  tm <- m[, .(lg = mean(lg), eff = mean(effect_pct), hits = mean(hits_null)), by = .(target, joint)]
+  say(sprintf("vs %s rank score, identity offsets removed (%d pairs scored by both): Spearman with effect_pct %.2f per pair, %.2f per target (mean over identities); with null-calibrated calls %.2f per pair, %.2f per target",
+              meth, nrow(m), cor(m$lg, m$effect_pct, method = "spearman"), cor(tm$lg, tm$eff, method = "spearman"),
+              cor(m$lg, m$hits_null, method = "spearman"), cor(tm$lg, tm$hits, method = "spearman")))
+  tm
+}
+tm <- rank_vs_ko("scrank")
+invisible(rank_vs_ko("genie3"))
 
 pairs <- data.table(normal = c("HSC", "Prog", "GMP", "ProMono", "Mono", "cDC"),
                     like   = c("HSC-like", "Prog-like", "GMP-like", "ProMono-like", "Mono-like", "cDC-like"))
@@ -147,7 +160,7 @@ pD <- ggplot(tm, aes(lg, eff, colour = kind)) +
   ggrepel::geom_text_repel(data = tm[target %in% lab_t], aes(label = target), size = 1.9, min.segment.length = 0, segment.size = .2,
                            box.padding = .25, max.overlaps = Inf, seed = 1, show.legend = FALSE) +
   scale_colour_manual(values = c(col_a, col_b), guide = "none") +
-  labs(x = expression("GENIE3 rank score, mean "*log[10]), y = "Network moved, mean percentile", title = "D  Knockout vs. GENIE3 rank score, per target") + theme_np
+  labs(x = expression("scRank rank score, offset-free mean "*log[10]), y = "Network moved, mean percentile", title = "D  Knockout vs. scRank rank score, per target") + theme_np
 
 id_order <- c("B", "Plasma", "T", "CTL", "NK", "earlyEry", "lateEry", as.vector(rbind(pairs$normal, pairs$like)))
 t_order <- c(tg[joint == FALSE, target], tg[joint == TRUE, target])
