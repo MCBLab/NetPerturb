@@ -1,17 +1,17 @@
 ################ van Galen 2019, AML bone marrow, scRank, antagonist
 identities kept: 19 (29752 cells); dropped: pDC (225), ProB (298)
 genes: 3376 in the shared universe (gene4use); per identity 2272-2759 expressed
-scores: 1045 pairs, 55 targets (34 single, 21 joint); no score (zero or < 1e-6 x median): 173 (exact zeros: 0); non-floor range 4.4e-13-0.00054; median 4.2e-07
-identities with most no-score pairs: B 28, T 18, HSC-like 18, Mono-like 11, NK 11; targets with most: HAVCR2 14, IL3RA 14, CDK8 11, DHODH 10, CD33 9; malignant (-like) identities hold 48 of 173
-report flags: barely detected (<5% of cells) 264 pairs, at noise level 242, isolated 166; isolated pairs that are no-score: 162/166
-barely-detected pairs that still score: 152; ranked first in 6 (PLK1 Prog-like, DHODH cDC-like, WEE1 cDC-like, AURKB cDC-like, MEN1 cDC-like, CDK8 cDC-like)
-median log10 score, barely detected vs. not (both scored): -8.21 vs -5.57
-identity-level flags: High mito/ribo share 1, Sparse matrix 11, Variation tracks depth 13, Density unlike the others 3, Many isolated genes 19, MEN1 isolated 9, DHODH isolated 10, MTOR isolated 8, JAK2 isolated 4, MAP2K1 isolated 7, HAVCR2 isolated 14, CDK8 isolated 11, BCL2 isolated 5, FLT3 isolated 4, CDK9 isolated 7, CDK19 isolated 4, HMGCR isolated 7, IDH1 isolated 5, IL3RA isolated 13, IDH2 isolated 2, KIT isolated 3, HDAC1 isolated 1, CD33 isolated 8, DNMT1 isolated 2, PSMB5 isolated 2, PLK1 isolated 2, AURKA isolated 2, AURKB isolated 4, CHEK1 isolated 2, NAE1 isolated 2, SYK isolated 1, KDM1A isolated 1, XPO1 isolated 1, TP53 isolated 1, WEE1 isolated 1
+scores: 1045 pairs, 55 targets (34 single, 21 joint); no score (zero or < 1e-6 x median): 172 (exact zeros: 0); non-floor range 4.4e-13-0.00054; median 4.2e-07
+identities with most no-score pairs: B 28, HSC-like 18, T 18, Mono-like 11, HSC 10; targets with most: HAVCR2 14, IL3RA 14, CDK8 11, DHODH 10, CD33 9; malignant (-like) identities hold 48 of 172
+report flags: barely detected (<5% of cells) 264 pairs, at noise level 242, isolated 166; isolated pairs that are no-score: 160/166
+barely-detected pairs that still score: 153; ranked first in 6 (DHODH cDC-like, CDK8 cDC-like, WEE1 cDC-like, AURKB cDC-like, PLK1 Prog-like, MEN1 cDC-like)
+median log10 score, barely detected vs. not (both scored): -8.69 vs -5.57
+identity-level flags: High mito/ribo share 1, Sparse matrix 11, Variation tracks depth 13, Density unlike the others 3, Many isolated genes 19, KIT isolated 3, MEN1 isolated 9, DNMT1 isolated 2, DHODH isolated 10, PSMB5 isolated 2, PLK1 isolated 2, AURKA isolated 2, AURKB isolated 4, CHEK1 isolated 2, HMGCR isolated 7, CD33 isolated 8, IL3RA isolated 13, HAVCR2 isolated 14, CDK8 isolated 11, FLT3 isolated 4, IDH2 isolated 2, KDM1A isolated 1, XPO1 isolated 1, NAE1 isolated 2, TP53 isolated 1, WEE1 isolated 1, MTOR isolated 8, CDK19 isolated 4, BCL2 isolated 5, CDK9 isolated 7, IDH1 isolated 5, MAP2K1 isolated 7, JAK2 isolated 4, HDAC1 isolated 1, SYK isolated 1
 top identity per target: cDC-like 25, GMP-like 18, Prog-like 9, ProMono-like 3
 targets whose top identity is malignant (-like): 55/55
 variance of log10 score explained: target 3%, identity 93% (sequential SS, target first)
-identity main effects vs B (log10), extremes: GMP-like=+2.29; cDC-like=+2.18; Prog-like=+2.11; NK=-4.04; CTL=-4.41; Mono-like=-4.46; span 6.76
-mean offset, malignant identities +0.65 vs their normal counterparts -0.87 vs others -1.31
+identity main effects vs B (log10), extremes: GMP-like=+2.29; cDC-like=+2.17; Prog-like=+2.11; NK=-4.19; CTL=-4.42; Mono-like=-4.48; span 6.76
+mean offset, malignant identities +0.64 vs their normal counterparts -0.87 vs others -1.34
 Spearman(identity offset, density) = +0.50
 Spearman(identity offset, isolated_frac) = -0.69
 Spearman(identity offset, strength_gini) = -0.33
@@ -32,38 +32,41 @@ KIT    top-3 identities: GMP-like, cDC-like, Prog-like | malignant minus normal:
 IL3RA  top-3 identities: GMP-like, ProMono-like, cDC-like | malignant minus normal: ProMono +1.24
 CD33   top-3 identities: ProMono-like, Prog-like, cDC-like | malignant minus normal: Prog +7.27, GMP +2.30, ProMono +1.75, cDC +6.88
 BCL2   top-3 identities: cDC-like, GMP-like, Prog-like | malignant minus normal: HSC -0.39, Prog +6.08, GMP +1.21, ProMono +0.95, cDC +6.46
-FLT3;MEN1   top-3: cDC-like, GMP-like, Prog-like
 FLT3;DNMT1  top-3: GMP-like, ProMono-like, cDC-like
+FLT3;MEN1   top-3: cDC-like, GMP-like, Prog-like
 BCL2;FLT3   top-3: GMP-like, cDC-like, Prog-like
 blast markers: median malignant-minus-normal over the progenitor pairs (HSC, Prog, GMP): 2.30 (n = 7) vs 1.39 (n = 122) for the other targets; Wilcoxon p = 0.15
 progenitor pairs, targets scored in >= 2 of 3, highest median malignant excess: CD33 +4.79 (2/2), NAE1 +4.31 (2/2), PSMB5 +4.02 (2/2), AURKA +3.83 (2/2), PLK1 +3.73 (2/2), DNMT1;NAE1 +3.69 (2/2), KIT +3.64 (2/2), AURKB +3.61 (2/2), DNMT1 +3.41 (2/2), DNMT1;HAVCR2 +3.41 (2/2)
   ... and lowest: BCL2;IDH2 +0.94 (2/3), KDM1A +1.11 (2/3), DNMT1;TP53 +1.12 (2/3), CDK8;BCL2 +1.12 (2/3), BCL2;EIF4A1 +1.16 (2/3), SYK +1.20 (2/3)
   rank of the blast markers among 45: CD33 1, KIT 7, FLT3 15
-joint targets: 21; Spearman with the stronger member median 0.96, with the weaker 0.95; the pair's top identity is the stronger member's in 15/21 pairs, the weaker's in 12
-joint targets vs single genes: median log10 score -5.50 vs -6.00 (scored pairs), 3.2x
-joint targets whose top identity is a member's: DNMT1;MEN1, BCL2;MDM2, CDK19;BCL2, BCL2;DNMT1, DNMT1;XPO1, BCL2;MEN1, DNMT1;HDAC1, DNMT1;IDH2, CDK8;BCL2, DNMT1;TP53, FLT3;MEN1, FLT3;DNMT1, BCL2;EIF4A1, DNMT1;HAVCR2, BCL2;IDH2, BCL2;XPO1, BCL2;FLT3, BCL2;IDH1
-
----- agreement with the hdWGCNA run (same identities and targets)
-pairs scored in both: 862 of 1045; Spearman of log10 scores 0.22
-per target, Spearman across identities: median 0.06 (IQR -0.06 to 0.38, 54 targets)
-same top identity in both runs: 7/55 targets (KIT GMP-like, SYK ProMono-like, NAE1 Prog-like, BCL2;EIF4A1 cDC-like, BCL2;IDH1 cDC-like, DNMT1;HDAC1 cDC-like, DNMT1;TP53 cDC-like)
-identity offsets: span 6.76 here vs 1.13 in hdWGCNA; Spearman between the two runs' offsets 0.34
-malignant-minus-normal differences scored in both: 257; same sign in 52%; Spearman 0.07
-per-pair medians, here vs hdWGCNA: HSC-like -0.81 vs -0.09; Prog-like +5.96 vs -0.01; GMP-like +1.36 vs +0.23; ProMono-like +1.31 vs -0.16; Mono-like -5.07 vs -0.05; cDC-like +6.07 vs -0.07
-no-score pairs: 173 here, 17 in hdWGCNA, 7 in both
+joint targets: 21; Spearman with the stronger member median 0.96, with the weaker 0.96; the pair's top identity is the stronger member's in 15/21 pairs, the weaker's in 12
+joint targets vs single genes: median log10 score -5.51 vs -6.00 (scored pairs), 3.1x
+joint targets whose top identity is a member's: BCL2;IDH2, BCL2;IDH1, DNMT1;HDAC1, BCL2;MDM2, DNMT1;MEN1, BCL2;XPO1, DNMT1;IDH2, BCL2;EIF4A1, CDK8;BCL2, DNMT1;XPO1, BCL2;DNMT1, FLT3;DNMT1, CDK19;BCL2, FLT3;MEN1, BCL2;MEN1, BCL2;FLT3, DNMT1;TP53, DNMT1;HAVCR2
 
 ---- agreement with the GENIE3 run (same identities and targets)
-pairs scored in both: 627 of 1045; Spearman of log10 scores 0.04
-per target, Spearman across identities: median -0.03 (IQR -0.28 to 0.14, 53 targets)
-same top identity in both runs: 2/55 targets (KIT GMP-like, DHODH cDC-like)
-identity offsets: span 6.76 here vs 0.62 in GENIE3; Spearman between the two runs' offsets -0.09
-malignant-minus-normal differences scored in both: 132; same sign in 35%; Spearman -0.03
-per-pair medians, here vs GENIE3: HSC-like -0.81 vs +0.24; Prog-like +5.96 vs -0.17; GMP-like +1.36 vs -0.18; ProMono-like +1.31 vs -0.10; Mono-like -5.07 vs -0.36; cDC-like +6.07 vs -0.35
-no-score pairs: 173 here, 301 in GENIE3, 56 in both
+pairs scored in both: 873 of 1045; Spearman of log10 scores 0.13
+per target, Spearman across identities: median -0.03 (IQR -0.22 to 0.17, 55 targets)
+same top identity in both runs: 3/55 targets (EIF4A1 GMP-like, KIT GMP-like, AURKB cDC-like)
+identity offsets: span 6.76 here vs 0.50 in GENIE3; Spearman between the two runs' offsets -0.06
+malignant-minus-normal differences scored in both: 265; same sign in 48%; Spearman -0.04
+per-pair medians, here vs GENIE3: HSC-like -0.81 vs +0.02; Prog-like +5.96 vs +0.07; GMP-like +1.36 vs -0.07; ProMono-like +1.31 vs -0.04; Mono-like -5.07 vs +0.03; cDC-like +6.07 vs -0.02
+no-score pairs: 172 here, 0 in GENIE3, 0 in both
 
 ---- running time (report, Nextflow trace)
-DOWNSAMPLE     1 tasks, mean 5m 09s (min 5m 09s, max 5m 09s), total 5m 09s
-SCRANK        19 tasks, mean 33m 58s (min 16m 40s, max 59m 58s), total 10h 45m
-NETWORK_QC     1 tasks, mean 11.2 s (min 11.2 s, max 11.2 s), total 11.2 s
-RANK_SCORE    55 tasks, mean 13m 56s (min 8m 10s, max 20m 54s), total 12h 47m
-MERGE          1 tasks, mean 0.6 s (min 0.6 s, max 0.6 s), total 0.6 s
+DOWNSAMPLE     1 tasks, mean 4m 59s (min 4m 59s, max 4m 59s), total 4m 59s
+SCRANK        19 tasks, mean 1h 10m (min 26m 38s, max 3h 36m), total 22h 15m
+NETWORK_QC     1 tasks, mean 14.1 s (min 14.1 s, max 14.1 s), total 14.1 s
+RANK_SCORE    55 tasks, mean 6m 55s (min 5m 26s, max 8m 43s), total 6h 20m
+MERGE          1 tasks, mean 1.3 s (min 1.3 s, max 1.3 s), total 1.3 s
+
+---- target-specific malignant-minus-normal (residual after target + identity effects), 5 seeds
+target x pair scored in >= 4 seeds: 254; same direction in every seed: 93; reproducible (BH q < 0.05): 29 (20 higher in the malignant identity, 9 lower)
+median |seed-mean difference|: 0.23 overall, 0.44 among the reproducible
+reproducible, by size: FLT3/Prog +1.05, PSMB5/ProMono +0.90, BCL2;FLT3/Prog +0.85, BCL2/cDC +0.80, PSMB5/GMP +0.78, FLT3;MEN1/Prog +0.78, EIF4A1/HSC +0.74, EIF4A1/Mono +0.60, BCL2;EIF4A1/Mono +0.53, AURKB/cDC +0.51, BCL2;MEN1/cDC +0.44, FLT3/GMP +0.40, FLT3;MEN1/GMP +0.40, FLT3;MEN1/ProMono +0.26, FLT3;DNMT1/ProMono +0.25, FLT3/ProMono +0.23, DNMT1;MEN1/ProMono +0.20, DNMT1;XPO1/ProMono +0.20, DNMT1/ProMono +0.16, DNMT1;HAVCR2/ProMono +0.16, BCL2;EIF4A1/GMP -0.27, CHEK1/GMP -0.33, KIT/Prog -0.39, DNMT1;HAVCR2/Prog -0.42, DNMT1/Prog -0.44, CHEK1/Prog -0.54, SYK/cDC -0.82, GLS/cDC -0.87, DNMT1;IDH2/Mono -1.24
+reproducible pairs per single-gene target: FLT3 3 (Prog+GMP+ProMono), EIF4A1 2 (HSC+Mono), CHEK1 2 (Prog+GMP), DNMT1 2 (Prog+ProMono), PSMB5 2 (GMP+ProMono), KIT 1 (Prog), AURKB 1 (cDC), BCL2 1 (cDC), GLS 1 (cDC), SYK 1 (cDC)
+FLT3   seed-mean target-specific difference: HSC +0.22 (4/5 seeds higher, q = 0.19); Prog +1.05 (5/5 seeds higher, q = 0.046); GMP +0.40 (5/5 seeds higher, q = 0.006); ProMono +0.23 (5/5 seeds higher, q = 0.038); Mono -0.05 (3/5 seeds higher, q = 0.95); cDC -0.11 (2/5 seeds higher, q = 0.46)
+KIT    seed-mean target-specific difference: HSC +0.85 (3/4 seeds higher, q = 0.32); Prog -0.39 (0/5 seeds higher, q = 0.034); GMP +0.36 (5/5 seeds higher, q = 0.062); ProMono -0.86 (0/5 seeds higher, q = 0.11); Mono +1.11 (3/4 seeds higher, q = 0.18); cDC -0.25 (0/5 seeds higher, q = 0.3)
+IL3RA  seed-mean target-specific difference: no pair scored in >= 4 seeds
+CD33   seed-mean target-specific difference: Prog +0.22 (2/5 seeds higher, q = 0.69); ProMono +0.68 (4/5 seeds higher, q = 0.19); cDC +0.83 (4/4 seeds higher, q = 0.16)
+joint targets containing FLT3: BCL2;FLT3/GMP +0.13 (q = 0.16), BCL2;FLT3/HSC +0.19 (q = 0.11), BCL2;FLT3/Mono -0.17 (q = 0.75), BCL2;FLT3/ProMono +0.05 (q = 0.8), BCL2;FLT3/Prog +0.85 (q = 0.023), BCL2;FLT3/cDC +0.61 (q = 0.11), FLT3;DNMT1/GMP +0.03 (q = 0.56), FLT3;DNMT1/HSC +0.00 (q = 1), FLT3;DNMT1/Mono -0.46 (q = 0.21), FLT3;DNMT1/ProMono +0.25 (q = 0.017), FLT3;DNMT1/Prog +0.19 (q = 0.1), FLT3;DNMT1/cDC -0.07 (q = 0.24), FLT3;MEN1/GMP +0.40 (q = 0.006), FLT3;MEN1/HSC +0.21 (q = 0.2), FLT3;MEN1/Mono -0.16 (q = 0.75), FLT3;MEN1/ProMono +0.26 (q = 0.034), FLT3;MEN1/Prog +0.78 (q = 0.041), FLT3;MEN1/cDC -0.26 (q = 0.22)
+single genes: Spearman(seed-mean difference, log2 expression ratio malignant/normal) = 0.16 (n = 136); FLT3 expression ratio: HSC +1.10, Prog -0.17, GMP +0.34, ProMono -0.38, Mono +0.97, cDC +0.48

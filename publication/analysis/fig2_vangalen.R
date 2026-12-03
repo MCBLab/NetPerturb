@@ -202,6 +202,51 @@ if (file.exists(rt_file)) {
   for (i in seq_len(nrow(rt))) say(sprintf("%-12s %3d tasks, mean %s (min %s, max %s), total %s", rt$Step[i], rt$Tasks[i], rt$Mean[i], rt$Min[i], rt$Max[i], rt$Total[i]))
 }
 
+# ---- target-specific malignant-minus-normal, reproducible across seeds ----
+# The raw malignant-minus-normal difference above is mostly the two
+# identities' offsets. Here each seed's log10 scores are first fitted with
+# target + identity effects, and the difference is taken on the residuals
+# (the target-specific part). A target x pair counts as reproducible when that
+# difference has the same direction across the seed runs: one-sample t-test of
+# the per-seed differences, BH over every target x pair scored in >= 4 seeds.
+# Seeds re-draw the downsampled cells and the method's own randomness on the
+# same patients, so this measures run-to-run reproducibility, not replication
+# in new patients.
+seed_files <- sprintf("../data/vangalen2021/seeds/%s_seed%d/perbscore_all_targets.txt", method, 1:5)
+rep_st <- NULL
+if (all(file.exists(seed_files))) {
+  sd_all <- rbindlist(lapply(seq_along(seed_files), function(s) {
+    x <- fread(seed_files[s])
+    x[, `:=`(seed = s, lg = fifelse(no_score(perb_score), NA_real_, log10(perb_score)))]
+    x[!is.na(lg), res := resid(lm(lg ~ target + cell_type))][]
+  }))
+  rd <- rbindlist(lapply(seq_len(nrow(pairs)), function(i) merge(
+    sd_all[cell_type == pairs$like[i], .(target, seed, rl = res)], sd_all[cell_type == pairs$normal[i], .(target, seed, rn = res)],
+    by = c("target", "seed"))[, .(target, seed, pair = pairs$normal[i], diff = rl - rn)]))[!is.na(diff)]
+  rep_st <- rd[, .(n = .N, mean = mean(diff), sd = sd(diff), pos = sum(diff > 0)), by = .(target, pair)][n >= 4]
+  rep_st[, p := 2 * pt(-abs(mean / (sd / sqrt(n))), n - 1)][, q := p.adjust(p, "BH")]
+  say("\n---- target-specific malignant-minus-normal (residual after target + identity effects), ", length(seed_files), " seeds")
+  say(sprintf("target x pair scored in >= 4 seeds: %d; same direction in every seed: %d; reproducible (BH q < 0.05): %d (%d higher in the malignant identity, %d lower)",
+              nrow(rep_st), rep_st[pos == n | pos == 0, .N], rep_st[q < .05, .N], rep_st[q < .05 & mean > 0, .N], rep_st[q < .05 & mean < 0, .N]))
+  say(sprintf("median |seed-mean difference|: %.2f overall, %.2f among the reproducible", median(abs(rep_st$mean)), median(abs(rep_st[q < .05, mean]))))
+  say("reproducible, by size: ", paste(rep_st[q < .05][order(-mean), sprintf("%s/%s %+.2f", target, pair, mean)], collapse = ", "))
+  say("reproducible pairs per single-gene target: ", paste(rep_st[q < .05 & !grepl(";", target), .(n = .N, pairs = paste(pair, collapse = "+")), by = target][order(-n), sprintf("%s %d (%s)", target, n, pairs)], collapse = ", "))
+  for (t in blast) say(sprintf("%-6s seed-mean target-specific difference: %s", t,
+                               if (rep_st[target == t, .N]) paste(rep_st[target == t][order(match(pair, pairs$normal)), sprintf("%s %+.2f (%d/%d seeds higher, q = %.2g)", pair, mean, pos, n, q)], collapse = "; ") else "no pair scored in >= 4 seeds"))
+  say("joint targets containing FLT3: ", paste(rep_st[grepl("FLT3", target) & grepl(";", target)][order(target, pair), sprintf("%s/%s %+.2f (q = %.2g)", target, pair, mean, q)], collapse = ", "))
+  # does the target-specific difference follow the target's expression?
+  ex_file <- file.path(qc_dir, "target_expression.tsv")
+  if (file.exists(ex_file)) {
+    ex <- fread(ex_file)
+    ed <- rbindlist(lapply(seq_len(nrow(pairs)), function(i) merge(
+      ex[identity == pairs$like[i], .(gene, el = avg_expression)], ex[identity == pairs$normal[i], .(gene, en = avg_expression)], by = "gene")[, pair := pairs$normal[i]]))
+    ed[, lfc := log2((el + 1e-3) / (en + 1e-3))]
+    sg <- merge(rep_st[!grepl(";", target)], ed, by.x = c("target", "pair"), by.y = c("gene", "pair"))
+    say(sprintf("single genes: Spearman(seed-mean difference, log2 expression ratio malignant/normal) = %.2f (n = %d); FLT3 expression ratio: %s", cor(sg$mean, sg$lfc, method = "spearman"), nrow(sg),
+                paste(sg[target == "FLT3"][order(match(pair, pairs$normal)), sprintf("%s %+.2f", pair, lfc)], collapse = ", ")))
+  }
+}
+
 # =========================================================================
 # Figure
 # =========================================================================
@@ -224,7 +269,28 @@ pA <- ggplot(hv, aes(target_f, ct_f)) +
 dd[, pair_f := factor(sub("-like", "", pair), levels = pairs$normal)]
 dd[, grp := fifelse(target %in% blast, "FLT3 / KIT / IL3RA / CD33", fifelse(target == "BCL2", "BCL2", "other targets"))]
 dd[, grp := factor(grp, levels = c("other targets", "FLT3 / KIT / IL3RA / CD33", "BCL2"))]
-pB <- ggplot(dd, aes(pair_f, diff)) +
+if (!is.null(rep_st)) {
+  # Panel B, target-specific version: seed-mean residual difference per
+  # target x pair; reproducible ones filled, FLT3 and its joint targets in
+  # colour, reproducible single genes labelled; bars = +/- 1 SD over seeds.
+  bp <- copy(rep_st)[, pair_f := factor(pair, levels = pairs$normal)]
+  bp[, cls := factor(fifelse(q >= .05, "not reproducible", fifelse(grepl("FLT3", target), "FLT3 (alone or joint)", "other reproducible")),
+                     levels = c("not reproducible", "other reproducible", "FLT3 (alone or joint)"))]
+  bp[, x := as.numeric(pair_f) + fifelse(cls == "not reproducible", 0, fifelse(cls == "FLT3 (alone or joint)", -.16, .16))]
+  lab <- bp[q < .05 & !grepl(";", target)]
+  pB <- ggplot(bp, aes(x, mean)) +
+    geom_hline(yintercept = 0, colour = ink2, linewidth = .3) +
+    geom_point(data = bp[cls == "not reproducible"], position = position_jitter(width = .22, height = 0, seed = 1), size = .6, alpha = .35, colour = "#9a9892") +
+    geom_linerange(data = bp[cls != "not reproducible"], aes(ymin = mean - sd, ymax = mean + sd, colour = cls), linewidth = .35, alpha = .6) +
+    geom_point(data = bp[cls != "not reproducible"], aes(colour = cls), size = 1.4) +
+    ggrepel::geom_text_repel(data = lab, aes(label = target, colour = cls), size = 2.1, min.segment.length = 0, segment.size = .2,
+                             box.padding = .15, max.overlaps = Inf, seed = 1, show.legend = FALSE) +
+    scale_colour_manual(values = c(`FLT3 (alone or joint)` = col_a, `other reproducible` = ink2), name = NULL) +
+    scale_x_continuous(breaks = seq_along(pairs$normal), labels = pairs$normal) +
+    labs(x = "Malignant-like vs. matched normal identity", y = "Target-specific difference, log10",
+         title = "B  Malignant vs. normal, identity offsets removed") +
+    theme_np + theme(legend.position = "bottom", panel.grid.major.x = element_blank())
+} else pB <- ggplot(dd, aes(pair_f, diff)) +
   geom_hline(yintercept = 0, colour = ink2, linewidth = .3) +
   geom_point(data = dd[grp == "other targets"], position = position_jitter(width = .18, seed = 1), size = .6, alpha = .35, colour = "#9a9892") +
   stat_summary(data = dd, fun = median, geom = "crossbar", width = .5, linewidth = .35, colour = ink2) +

@@ -24,28 +24,28 @@ Prog	Input	Variation tracks depth	PC1, rho = -0.71	|rho| &gt;= 0.5	A leading axi
 Prog-like	Input	Variation tracks depth	PC1, rho = 0.65	|rho| &gt;= 0.5	A leading axis of variation is sequencing depth, so co-expression edges partly are too.
 ProMono	Input	Variation tracks depth	PC2, rho = 0.72	|rho| &gt;= 0.5	A leading axis of variation is sequencing depth, so co-expression edges partly are too.
 ProMono-like	Input	Variation tracks depth	PC3, rho = -0.58	|rho| &gt;= 0.5	A leading axis of variation is sequencing depth, so co-expression edges partly are too.
-T	Network	Density unlike the others	0.44 x median	outside 0.5-2 x	Scores depend on network structure, so every target in this identity can shift together.
-HSC	Network	Density unlike the others	0.50 x median	outside 0.5-2 x	Scores depend on network structure, so every target in this identity can shift together.
 B	Network	Density unlike the others	0.33 x median	outside 0.5-2 x	Scores depend on network structure, so every target in this identity can shift together.
+HSC	Network	Density unlike the others	0.50 x median	outside 0.5-2 x	Scores depend on network structure, so every target in this identity can shift together.
+T	Network	Density unlike the others	0.44 x median	outside 0.5-2 x	Scores depend on network structure, so every target in this identity can shift together.
+HSC-like	Network	Many isolated genes	69%	&gt; 50%	Most genes have no edges, so the network is thin.
+B	Network	Many isolated genes	80%	&gt; 50%	Most genes have no edges, so the network is thin.
+Mono-like	Network	Many isolated genes	60%	&gt; 50%	Most genes have no edges, so the network is thin.
+GMP	Network	Many isolated genes	63%	&gt; 50%	Most genes have no edges, so the network is thin.
+earlyEry	Network	Many isolated genes	57%	&gt; 50%	Most genes have no edges, so the network is thin.
+Prog-like	Network	Many isolated genes	58%	&gt; 50%	Most genes have no edges, so the network is thin.
+ProMono-like	Network	Many isolated genes	60%	&gt; 50%	Most genes have no edges, so the network is thin.
+HSC	Network	Many isolated genes	69%	&gt; 50%	Most genes have no edges, so the network is thin.
 GMP-like	Network	Many isolated genes	58%	&gt; 50%	Most genes have no edges, so the network is thin.
+cDC	Network	Many isolated genes	63%	&gt; 50%	Most genes have no edges, so the network is thin.
+Plasma	Network	Many isolated genes	61%	&gt; 50%	Most genes have no edges, so the network is thin.
+cDC-like	Network	Many isolated genes	60%	&gt; 50%	Most genes have no edges, so the network is thin.
+Prog	Network	Many isolated genes	63%	&gt; 50%	Most genes have no edges, so the network is thin.
 T	Network	Many isolated genes	70%	&gt; 50%	Most genes have no edges, so the network is thin.
 ProMono	Network	Many isolated genes	60%	&gt; 50%	Most genes have no edges, so the network is thin.
-Prog	Network	Many isolated genes	63%	&gt; 50%	Most genes have no edges, so the network is thin.
-Mono-like	Network	Many isolated genes	60%	&gt; 50%	Most genes have no edges, so the network is thin.
-ProMono-like	Network	Many isolated genes	60%	&gt; 50%	Most genes have no edges, so the network is thin.
-Plasma	Network	Many isolated genes	61%	&gt; 50%	Most genes have no edges, so the network is thin.
-HSC-like	Network	Many isolated genes	69%	&gt; 50%	Most genes have no edges, so the network is thin.
-GMP	Network	Many isolated genes	63%	&gt; 50%	Most genes have no edges, so the network is thin.
-NK	Network	Many isolated genes	66%	&gt; 50%	Most genes have no edges, so the network is thin.
-earlyEry	Network	Many isolated genes	57%	&gt; 50%	Most genes have no edges, so the network is thin.
 CTL	Network	Many isolated genes	66%	&gt; 50%	Most genes have no edges, so the network is thin.
-Prog-like	Network	Many isolated genes	58%	&gt; 50%	Most genes have no edges, so the network is thin.
 lateEry	Network	Many isolated genes	59%	&gt; 50%	Most genes have no edges, so the network is thin.
-HSC	Network	Many isolated genes	69%	&gt; 50%	Most genes have no edges, so the network is thin.
-B	Network	Many isolated genes	80%	&gt; 50%	Most genes have no edges, so the network is thin.
-cDC-like	Network	Many isolated genes	60%	&gt; 50%	Most genes have no edges, so the network is thin.
-cDC	Network	Many isolated genes	63%	&gt; 50%	Most genes have no edges, so the network is thin.
 Mono	Network	Many isolated genes	63%	&gt; 50%	Most genes have no edges, so the network is thin.
+NK	Network	Many isolated genes	66%	&gt; 50%	Most genes have no edges, so the network is thin.
 B	Target	KIT barely detected	3.5%	&lt; 5%	Too few cells express it for a network to connect it reliably.
 B	Target	IDH1 barely detected	1.7%	&lt; 5%	Too few cells express it for a network to connect it reliably.
 B	Target	IDH2 barely detected	3.8%	&lt; 5%	Too few cells express it for a network to connect it reliably.
@@ -508,50 +508,6 @@ T	Target	EIF4A1 at noise level	0.88	&lt; 1	Detected, but it varies no more than 
 T	Target	HDAC1 at noise level	0.92	&lt; 1	Detected, but it varies no more than sampling noise, so its edges carry little.
 T	Target	EIF4E at noise level	0.91	&lt; 1	Detected, but it varies no more than sampling noise, so its edges carry little.
 T	Target	GLS at noise level	0.93	&lt; 1	Detected, but it varies no more than sampling noise, so its edges carry little.
-GMP-like	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP-like	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP-like	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP-like	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP-like	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP-like	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP-like	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	FLT3 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-T	Network	CDK19 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Mono-like	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Mono-like	Network	IDH2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Mono-like	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Mono-like	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Mono-like	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Mono-like	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono-like	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono-like	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono-like	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-ProMono-like	Network	CDK19 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Plasma	Network	KIT isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Plasma	Network	HDAC1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Plasma	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Plasma	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Plasma	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Plasma	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Plasma	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 HSC-like	Network	KIT isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 HSC-like	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 HSC-like	Network	DNMT1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
@@ -566,57 +522,6 @@ HSC-like	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no ed
 HSC-like	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 HSC-like	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 HSC-like	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-GMP	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	KIT isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-NK	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-earlyEry	Network	FLT3 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-earlyEry	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-earlyEry	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-earlyEry	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-earlyEry	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-earlyEry	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-earlyEry	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-CTL	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-CTL	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-CTL	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-CTL	Network	NAE1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-CTL	Network	SYK isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-CTL	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-CTL	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog-like	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog-like	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog-like	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog-like	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-Prog-like	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	FLT3 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	AURKB isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-lateEry	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	AURKB isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-HSC	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 B	Network	FLT3 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 B	Network	IDH2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 B	Network	DNMT1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
@@ -638,16 +543,111 @@ B	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges he
 B	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 B	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 B	Network	CDK19 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-cDC-like	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
-cDC-like	Network	CDK19 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Mono-like	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Mono-like	Network	IDH2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Mono-like	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Mono-like	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Mono-like	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Mono-like	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+earlyEry	Network	FLT3 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+earlyEry	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+earlyEry	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+earlyEry	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+earlyEry	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+earlyEry	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+earlyEry	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog-like	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog-like	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog-like	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog-like	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog-like	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono-like	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono-like	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono-like	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono-like	Network	CDK19 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	AURKB isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+HSC	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP-like	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP-like	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP-like	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP-like	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP-like	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP-like	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+GMP-like	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 cDC	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 cDC	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 cDC	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 cDC	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 cDC	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Plasma	Network	KIT isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Plasma	Network	HDAC1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Plasma	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Plasma	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Plasma	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Plasma	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Plasma	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+cDC-like	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+cDC-like	Network	CDK19 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+Prog	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	FLT3 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+T	Network	CDK19 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+ProMono	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+CTL	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+CTL	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+CTL	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+CTL	Network	NAE1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+CTL	Network	SYK isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+CTL	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+CTL	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	FLT3 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	CDK9 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	AURKB isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+lateEry	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 Mono	Network	DHODH isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 Mono	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 Mono	Network	CD33 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 Mono	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 Mono	Network	HAVCR2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
 Mono	Network	CDK8 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	BCL2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	KIT isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	IDH1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	MEN1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	MTOR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	JAK2 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	MAP2K1 isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	HMGCR isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.
+NK	Network	IL3RA isolated	0th pct	&lt; 10th pct	The target has almost no edges here, so its score or knockout reflects the rest of the network.

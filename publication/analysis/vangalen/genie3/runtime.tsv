@@ -1,6 +1,6 @@
 Step	Tasks	Cached	Failed	Mean	SD	Min	Max	Total
-DOWNSAMPLE	1	0	0	5m 29s	-	5m 29s	5m 29s	5m 29s
-GENIE3	19	0	0	1h 08m	27m 42s	14m 10s	1h 54m	21h 35m
-NETWORK_QC	1	0	0	7.3 s	-	7.3 s	7.3 s	7.3 s
-RANK_SCORE	55	0	0	1m 56s	5.3 s	1m 47s	2m 06s	1h 47m
-MERGE	1	0	0	0.6 s	-	0.6 s	0.6 s	0.6 s
+DOWNSAMPLE	1	0	0	4m 59s	-	4m 59s	4m 59s	4m 59s
+GENIE3	19	0	0	2h 15m	1h 10m	41m 01s	4h 60m	42h 44m
+NETWORK_QC	1	0	0	16.6 s	-	16.6 s	16.6 s	16.6 s
+RANK_SCORE	55	0	0	2m 28s	6.3 s	2m 20s	2m 44s	2h 16m
+MERGE	1	0	0	0.5 s	-	0.5 s	0.5 s	0.5 s
