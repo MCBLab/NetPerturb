@@ -1,0 +1,48 @@
+################ van Galen 2019 seed stability: 5 seeds x 2 methods, 55 targets x 19 identities
+
+======== GENIE3
+no-score pairs per seed: 0, 1, 0, 0, 0; no-score in all 5 seeds: 0, in 1-4 seeds (unstable): 1
+all pairs pooled, Spearman of log10 score between seeds: median 0.615 (range 0.570-0.659 over 10 seed pairs)
+per target, Spearman across identities: median 0.213 (IQR 0.030-0.386; 5th pct -0.195; 550 target x seed-pair values)
+identity offsets removed (target + identity residual): pooled Spearman between seeds median 0.184; per target across identities median 0.167 (IQR -0.011-0.350)
+least stable targets (median per-target Spearman): DNMT1;NAE1 -0.10, DNMT1;TP53 -0.05, DNMT1;IDH1 -0.04, EIF4E -0.03, BCL2;DNMT1 -0.02
+targets whose top identity is the same in all 5 seeds: 0/55; in >= 4: 3; distribution of seeds sharing the modal top: 5:0 4:3 3:10 2:36 1:6
+  unstable top identity: TP53 (B 1/5), BCL2;MDM2 (CTL 1/5), DHODH (cDC 1/5), MDM2 (B 1/5), BCL2;IDH1 (B 1/5), EIF4E (B 1/5), AURKA (GMP-like 2/5), CDK19 (ProMono 2/5), XPO1 (GMP 2/5), FLT3 (Prog-like 2/5), MEN1 (HSC-like 2/5), HDAC1 (B 2/5), MTOR (B 2/5), BCL2;FLT3 (HSC-like 2/5), FLT3;MEN1 (HSC-like 2/5), IDH2 (GMP 2/5), KDM1A (HSC 2/5), CDK8;CDK19 (earlyEry 2/5), DNMT1;HAVCR2 (cDC 2/5), CD33 (B 2/5), CHEK1 (earlyEry 2/5), DNMT1;IDH1 (lateEry 2/5), IL3RA (B 2/5), KIT (GMP-like 2/5), DNMT1;MEN1 (ProMono 2/5), BCL2;DNMT1 (Prog 2/5), PLK1 (cDC 2/5), HAVCR2 (cDC 2/5), DNMT1;XPO1 (cDC 2/5), NAE1 (B 2/5), DNMT1;HDAC1 (CTL 2/5), BCL2;EIF4A1 (Prog-like 2/5), BCL2;MEN1 (B 2/5), DNMT1;IDH2 (cDC 2/5), SYK (Mono 2/5), MAP2K1 (cDC 2/5), EIF4A1 (GMP-like 2/5), DNMT1;NAE1 (T 2/5), DNMT1;TP53 (ProMono 2/5), FLT3;DNMT1 (HSC-like 2/5), BCL2;XPO1 (B 2/5), CDK19;BCL2 (B 2/5), AURKB (cDC-like 3/5), PSMB5 (GMP-like 3/5), DNMT1 (GMP 3/5), CDK8;BCL2 (T 3/5), GLS (CTL 3/5), CDK8 (B 3/5), JAK2 (cDC 3/5), IDH1 (ProMono-like 3/5), BCL2;IDH2 (CTL 3/5), WEE1 (B 3/5)
+top-3 identities, Jaccard between seeds: median 0.20, mean 0.20; identical top-3 set in 1% of target x seed-pair comparisons
+targets whose top identity is malignant (-like), per seed: 16, 14, 12, 20, 10
+SD of a pair's log10 score across seeds: median 0.319 (90th pct 0.587); SD across identities of a target's seed-mean score: median 0.247; ratio (seed / identity) median 1.27
+variance of log10 score (pairs scored in all 5 seeds): target 48.0%, identity 2.3%, target x identity 15.4%, residual (seed) 34.25%
+identity offsets (target + identity fit): Spearman between seeds min 0.523, median 0.671; span per seed 0.50, 0.41, 0.49, 0.44, 0.47
+HSC-like      minus normal, median per seed: +0.02 +0.07 +0.20 -0.03 +0.06; malignant higher 28/55 33/55 32/55 25/55 29/55; p < 0.05 in 0/5 seeds
+Prog-like     minus normal, median per seed: +0.07 -0.00 +0.12 +0.11 +0.06; malignant higher 29/55 27/55 33/55 30/55 28/55; p < 0.05 in 0/5 seeds
+GMP-like      minus normal, median per seed: -0.07 +0.01 -0.02 -0.25 +0.00; malignant higher 24/55 28/55 26/55 19/55 28/55; p < 0.05 in 0/5 seeds
+ProMono-like  minus normal, median per seed: -0.04 -0.04 -0.06 +0.06 -0.11; malignant higher 25/55 23/55 23/55 29/55 24/55; p < 0.05 in 1/5 seeds
+Mono-like     minus normal, median per seed: +0.03 +0.08 -0.01 -0.07 +0.05; malignant higher 29/55 32/55 27/55 24/55 30/55; p < 0.05 in 0/5 seeds
+cDC-like      minus normal, median per seed: -0.02 -0.01 +0.04 -0.19 -0.20; malignant higher 26/55 27/55 29/55 23/55 18/55; p < 0.05 in 2/5 seeds
+target x pair differences scored in all 5 seeds: 330; same sign in all 5: 10%
+pooled over pairs, median malignant minus normal per seed: -0.01 (49% higher), +0.01 (52% higher), +0.03 (52% higher), -0.05 (45% higher), -0.04 (48% higher)
+
+======== scRank
+no-score pairs per seed: 172, 172, 173, 172, 161; no-score in all 5 seeds: 64, in 1-4 seeds (unstable): 248
+all pairs pooled, Spearman of log10 score between seeds: median 0.685 (range 0.454-0.871 over 10 seed pairs)
+per target, Spearman across identities: median 0.685 (IQR 0.510-0.783; 5th pct 0.195; 536 target x seed-pair values)
+identity offsets removed (target + identity residual): pooled Spearman between seeds median 0.453; per target across identities median 0.470 (IQR 0.275-0.630)
+least stable targets (median per-target Spearman): MAP2K1 0.13, MTOR 0.31, CDK9 0.35, DHODH 0.38, JAK2 0.48
+targets whose top identity is the same in all 5 seeds: 14/55; in >= 4: 32; distribution of seeds sharing the modal top: 5:14 4:18 3:11 2:11 1:1
+  unstable top identity: DHODH (cDC-like 1/5), MAP2K1 (ProMono-like 2/5), IDH2 (cDC-like 2/5), HAVCR2 (lateEry 2/5), AURKA (Prog-like 2/5), CDK8 (lateEry 2/5), WEE1 (cDC-like 2/5), CD33 (GMP-like 2/5), MTOR (lateEry 2/5), JAK2 (Mono 2/5), MEN1 (cDC-like 2/5), CDK19 (GMP-like 2/5), CDK9 (Prog-like 3/5), BCL2 (GMP-like 3/5), DNMT1;MEN1 (GMP-like 3/5), PSMB5 (GMP-like 3/5), HMGCR (GMP-like 3/5), DNMT1;IDH2 (cDC-like 3/5), CDK8;BCL2 (cDC-like 3/5), PLK1 (Prog-like 3/5), CDK19;BCL2 (GMP-like 3/5), CDK8;CDK19 (lateEry 3/5), CHEK1 (GMP-like 3/5)
+top-3 identities, Jaccard between seeds: median 0.50, mean 0.52; identical top-3 set in 19% of target x seed-pair comparisons
+targets whose top identity is malignant (-like), per seed: 55, 50, 45, 44, 48
+SD of a pair's log10 score across seeds: median 0.480 (90th pct 2.790); SD across identities of a target's seed-mean score: median 1.782; ratio (seed / identity) median 0.27
+variance of log10 score (pairs scored in all 5 seeds): target 2.1%, identity 54.2%, target x identity 1.6%, residual (seed) 42.12%
+identity offsets (target + identity fit): Spearman between seeds min 0.519, median 0.730; span per seed 6.76, 6.61, 6.92, 6.47, 6.76
+HSC-like      minus normal, median per seed: -0.81 -0.21 +3.87 +0.56 +5.71; malignant higher 4/34 13/30 36/36 34/39 30/30; p < 0.05 in 4/5 seeds
+Prog-like     minus normal, median per seed: +5.96 +1.16 +0.70 +0.94 +0.25; malignant higher 49/49 48/49 47/48 46/48 34/48; p < 0.05 in 5/5 seeds
+GMP-like      minus normal, median per seed: +1.36 +1.06 +1.10 +1.25 +1.26; malignant higher 46/46 47/48 47/47 49/49 47/48; p < 0.05 in 5/5 seeds
+ProMono-like  minus normal, median per seed: +1.31 +1.05 +1.00 +1.46 +1.27; malignant higher 47/47 44/47 46/46 48/49 48/48; p < 0.05 in 5/5 seeds
+Mono-like     minus normal, median per seed: -5.07 -0.07 -1.06 -6.02 -0.87; malignant higher 0/41 17/40 3/44 0/35 6/41; p < 0.05 in 4/5 seeds
+cDC-like      minus normal, median per seed: +6.07 +1.31 +6.14 +0.82 +0.95; malignant higher 48/48 47/48 47/47 47/50 47/48; p < 0.05 in 5/5 seeds
+target x pair differences scored in all 5 seeds: 227; same sign in all 5: 77%
+pooled over pairs, median malignant minus normal per seed: +1.38 (73% higher), +0.98 (82% higher), +1.10 (84% higher), +0.94 (83% higher), +1.02 (81% higher)
+
+======== GENIE3 vs scRank, same seed (for scale)
+per target, Spearman across identities between methods: median -0.03 (vs within-method seed-to-seed: GENIE3 0.21, scRank 0.69)
