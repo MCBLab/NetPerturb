@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.11.30)  3 DEC 2026 15:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2024) (preloaded format=pdflatex 2026.11.30)  4 DEC 2026 15:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -787,7 +787,7 @@ Package rerunfilecheck Info: File `netperturb.out' has not changed.
 Here is how much of TeX's memory you used:
  12576 strings out of 473579
  196781 string characters out of 5720185
- 603813 words of memory out of 5000000
+ 603851 words of memory out of 5000000
  35205 multiletter control sequences out of 15000+600000
  584143 words of font info for 136 fonts, out of 8000000 for 9000
  1151 hyphenation exceptions out of 8191
@@ -819,7 +819,7 @@ rim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr8.632pk> </opt/npad/sha
 red/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr12.pk
 > </home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmr17.592p
 k>
-Output written on netperturb.pdf (13 pages, 402342 bytes).
+Output written on netperturb.pdf (13 pages, 402363 bytes).
 PDF statistics:
  1049 PDF objects out of 1200 (max. 8388607)
  403 compressed objects within 5 object streams
