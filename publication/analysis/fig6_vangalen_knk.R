@@ -101,9 +101,14 @@ rank_vs_ko <- function(meth) {
   say(sprintf("vs %s rank score, identity offsets removed (%d pairs scored by both): Spearman with effect_pct %.2f per pair, %.2f per target (mean over identities); with null-calibrated calls %.2f per pair, %.2f per target",
               meth, nrow(m), cor(m$lg, m$effect_pct, method = "spearman"), cor(tm$lg, tm$eff, method = "spearman"),
               cor(m$lg, m$hits_null, method = "spearman"), cor(tm$lg, tm$hits, method = "spearman")))
-  tm
+  ct_all <- cor.test(tm$lg, tm$eff, method = "spearman", exact = FALSE)
+  ct_sg  <- cor.test(tm[joint == FALSE]$lg, tm[joint == FALSE]$eff, method = "spearman", exact = FALSE)
+  ct_pr  <- cor.test(m$lg, m$effect_pct, method = "spearman", exact = FALSE)
+  say(sprintf("  per target: all %d targets rho %.2f (P = %.1e); single genes only (%d) rho %.2f (P = %.1e); per pair P = %.1e",
+              nrow(tm), ct_all$estimate, ct_all$p.value, tm[joint == FALSE, .N], ct_sg$estimate, ct_sg$p.value, ct_pr$p.value))
+  list(tm = tm, rho = list(all = ct_all, sg = ct_sg, pair = ct_pr, n_pair = nrow(m)))
 }
-tm <- rank_vs_ko("scrank")
+rk <- rank_vs_ko("scrank"); tm <- rk$tm
 invisible(rank_vs_ko("genie3"))
 
 pairs <- data.table(normal = c("HSC", "Prog", "GMP", "ProMono", "Mono", "cDC"),
@@ -155,9 +160,19 @@ pC <- ggplot(ok, aes(out_strength_pct, hits_null + 1)) +
 
 lab_t <- c("FLT3", "EIF4A1", "DNMT1", "BCL2", "KIT", "CD33", "IL3RA", "CDK8", "MEN1", "MTOR", "FLT3;DNMT1", "CDK8;CDK19")
 tm[, kind := factor(ifelse(joint, "joint target", "single gene"), c("single gene", "joint target"))]
-pD <- ggplot(tm, aes(lg, eff, colour = kind)) +
-  geom_point(size = 1) +
-  ggrepel::geom_text_repel(data = tm[target %in% lab_t], aes(label = target), size = 1.9, min.segment.length = 0, segment.size = .2,
+fmt_p <- function(p) if (p < 1e-3) sprintf("italic(P)*' = '*%s", sub("e-0?", "%*%10^-", sprintf("%.0e", p))) else sprintf("italic(P)*' = %.3f'", p)
+rh <- rk$rho
+lab_d <- c(sprintf("'All targets: '*rho*' = %.2f, '*%s", rh$all$estimate, fmt_p(rh$all$p.value)),
+           sprintf("'Single genes: '*rho*' = %.2f, '*%s", rh$sg$estimate, fmt_p(rh$sg$p.value)),
+           sprintf("'Identity x target pairs (n = %d): '*rho*' = %.2f'", rh$n_pair, rh$pair$estimate))
+pD <- ggplot(tm, aes(lg, eff)) +
+  geom_smooth(method = "lm", formula = y ~ x, colour = ink2, fill = grid, linewidth = .4, alpha = .8) +
+  geom_smooth(data = tm[joint == FALSE], method = "lm", formula = y ~ x, se = FALSE, colour = col_a, linewidth = .35, linetype = 2) +
+  geom_point(aes(colour = kind), size = 1) +
+  annotate("text", x = min(tm$lg), y = c(101, 95, 89), hjust = 0, vjust = 1, label = lab_d, parse = TRUE, size = 2.1,
+           colour = c(ink2, col_a, ink2)) +
+  scale_y_continuous(breaks = seq(20, 80, 20)) +
+  ggrepel::geom_text_repel(data = tm[target %in% lab_t], aes(label = target, colour = kind), size = 1.9, min.segment.length = 0, segment.size = .2,
                            box.padding = .25, max.overlaps = Inf, seed = 1, show.legend = FALSE) +
   scale_colour_manual(values = c(col_a, col_b), guide = "none") +
   labs(x = expression("scRank rank score, offset-free mean "*log[10]), y = "Network moved, mean percentile", title = "D  Knockout vs. scRank rank score, per target") + theme_np

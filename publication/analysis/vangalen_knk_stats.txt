@@ -15,7 +15,9 @@ knockouts with >100 null-calibrated calls: 102 (10%), holding 85% of all calls; 
 most calls: CDK8 in Prog-like 1918 (out_strength_pct 10), AURKB in earlyEry 1708 (out_strength_pct 10), MTOR in earlyEry 1582 (out_strength_pct 8), HAVCR2 in lateEry 1468 (out_strength_pct 2), MEN1 in earlyEry 1224 (out_strength_pct 4), IL3RA in NK 1216 (out_strength_pct 6)
 median null-calibrated calls per identity, highest: ProMono 47, GMP 27.5, NK 24, HSC 19
 vs scrank rank score, identity offsets removed (872 pairs scored by both): Spearman with effect_pct 0.36 per pair, 0.83 per target (mean over identities); with null-calibrated calls 0.08 per pair, -0.56 per target
+  per target: all 55 targets rho 0.83 (P = 6.0e-15); single genes only (34) rho 0.69 (P = 5.8e-06); per pair P = 2.0e-27
 vs genie3 rank score, identity offsets removed (1039 pairs scored by both): Spearman with effect_pct 0.40 per pair, 0.87 per target (mean over identities); with null-calibrated calls 0.09 per pair, -0.55 per target
+  per target: all 55 targets rho 0.87 (P = 8.2e-18); single genes only (34) rho 0.70 (P = 3.7e-06); per pair P = 1.9e-40
 malignant vs normal counterpart, effect_pct: 325 comparisons, malignant higher in 49%, median difference +0, signed-rank P = 0.77
 blast markers (KIT, FLT3, CD33) in HSC/Prog/GMP pairs: median difference +44 (7 of 9 higher in the malignant identity)
 cost: SCTENIFOLDKNK_BUILD 19 tasks, 2802 CPU-h, median 303.1 min, longest 8.9 h; SCTENIFOLDKNK_NULL 19 tasks, 41 CPU-h, median 5.0 min, longest 0.2 h; SCTENIFOLDKNK_KO 1045 tasks, 44 CPU-h, median 0.2 min, longest 0.0 h; MERGE_SCTENIFOLDKNK 1 tasks, 0 CPU-h, median 1.2 min, longest 0.0 h
