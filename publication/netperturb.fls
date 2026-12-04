@@ -287,6 +287,7 @@ INPUT netperturb.aux
 INPUT ./netperturb.out
 INPUT ./netperturb.out
 INPUT /opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmbx10.pk
+INPUT /opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmsy7.pk
 INPUT /home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmmi8.600pk
 INPUT /home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmti8.600pk
 INPUT /opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr6.pk

@@ -7,7 +7,7 @@
   "netperturb.bbl"
   "netperturb.blg"
   (rewritten before read)
-["pdflatex"] 1796408816.09596 "netperturb.tex" "netperturb.pdf" "netperturb" 1796408820.66088 0
+["pdflatex"] 1796410809.40246 "netperturb.tex" "netperturb.pdf" "netperturb" 1796410814.45124 0
   "/home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx12.602pk" 1796052581.52406 14184 e636fb4e369e89cc49f5660fa9492ece ""
   "/home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx12.703pk" 1796052603.98013 17492 60039c953d3a2e437d02dbf125c839d9 ""
   "/home/lgdqamorim/.texlive2024/texmf-var/fonts/pk/ljfour/public/cm/cmbx8.600pk" 1796052534.84699 8952 5183fd8f938a10db738cef945aa38b5c ""
@@ -33,6 +33,7 @@
   "/opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr7.pk" 1136849718 7864 1899289752281eedeeeec73316a28b80 ""
   "/opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmr8.pk" 1136849718 8868 6802580824d038b2553e8b2aaa199234 ""
   "/opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmsy10.pk" 1136849718 13732 b2079a83a8343543a9e18db5e6f47ade ""
+  "/opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/pk/ljfour/public/cm/dpi600/cmsy7.pk" 1136849718 10300 6e52664091755a02d2b1c28d9a7a4fb7 ""
   "/opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy5.tfm" 1246382020 1120 1e8878807317373affa7f7bba4cf2f6a ""
   "/opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy7.tfm" 1246382020 1120 7f9f170e8aa57527ad6c49feafd45d54 ""
   "/opt/npad/shared/libraries/texlive-full/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -150,11 +151,11 @@
   "/opt/npad/shared/libraries/texlive-full/texmf.cnf" 1727668984.47158 585 482b575ac08ea9f2fc30da454fd9bf1b ""
   "Fig/fig1_metro.pdf" 1796321534 47763 da6e87aa7be7ed36dac695d59730540f ""
   "Fig/fig2_vangalen_scrank.pdf" 1796320495 61438 f894c0897a296026c48caaac3388736e ""
-  "Fig/fig6_vangalen_knk.pdf" 1796320677 90665 7632a97ebbc992d343254b9080c6b7ed ""
-  "netperturb.aux" 1796408817 11909 b193947cdfe2ecb699567a5d9f941f38 "pdflatex"
+  "Fig/fig6_vangalen_knk.pdf" 1796409998 104767 3853693622a332ddd515c63f9e89a66f ""
+  "netperturb.aux" 1796410811 12235 8f4049f51420c0e2205b4c0b60db5347 "pdflatex"
   "netperturb.bbl" 1796059074 7446 6bb48b21ded622e335f7745fbb2cc86d "bibtex netperturb"
-  "netperturb.out" 1796408817 4241 8b73a133d82e87c4fd3c3d53a6e1ffa3 "pdflatex"
-  "netperturb.tex" 1796408057 34020 88b11f70d880958bc37ea508aa56ffa1 ""
+  "netperturb.out" 1796410811 4241 8b73a133d82e87c4fd3c3d53a6e1ffa3 "pdflatex"
+  "netperturb.tex" 1796409998 34314 215cd2533d0ec7a9b3b32ef7ccc66017 ""
   "sn-jnl.cls" 1794254607 55857 c14ef9d34b3d95356940eaf177aff85f ""
   (generated)
   "netperturb.aux"
